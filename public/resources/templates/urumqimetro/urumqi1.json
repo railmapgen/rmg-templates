@@ -2,14 +2,14 @@
     "svgWidth": {
         "destination": 1200,
         "runin": 1200,
-        "railmap": 2000,
-        "indoor": 2500,
+        "railmap": 1800,
+        "indoor": 2000,
         "platform": 1200
     },
-    "svg_height": 400,
+    "svg_height": 340,
     "style": "shmetro",
     "y_pc": 50,
-    "padding": 13.5,
+    "padding": 8,
     "branchSpacingPct": 33,
     "direction": "l",
     "platform_num": "",
@@ -23,7 +23,7 @@
         "1号线",
         "Line 1"
     ],
-    "current_stn_idx": "Ie32w4",
+    "current_stn_idx": "8cUYTW",
     "stn_list": {
         "linestart": {
             "num": "00",
@@ -32,131 +32,12 @@
             ],
             "parents": [],
             "children": [
-                "8cUYTW"
-            ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
-            "transfer": {
-                "groups": [
-                    {
-                        "lines": []
-                    }
-                ],
-                "tick_direc": "r",
-                "paid_area": true
-            },
-            "loop_pivot": false,
-            "one_line": true,
-            "int_padding": 355,
-            "localisedName": {
-                "zh": "RIGHT END",
-                "en": "RIGHT END"
-            },
-            "character_spacing": 75
-        },
-        "Ie32w4": {
-            "num": "01",
-            "services": [
-                "local"
-            ],
-            "parents": [
-                "WecQhr"
-            ],
-            "children": [
-                "lineend"
-            ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
-            "transfer": {
-                "groups": [
-                    {
-                        "lines": []
-                    },
-                    {
-                        "lines": [
-                            {
-                                "theme": [
-                                    "urumqi",
-                                    "urumqi1",
-                                    "#10069f",
-                                    "#fff"
-                                ],
-                                "name": [
-                                    "机场捷运",
-                                    "Airport MAT"
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "tick_direc": "r",
-                "paid_area": false
-            },
-            "facility": "airport",
-            "loop_pivot": false,
-            "one_line": true,
-            "int_padding": 355,
-            "localisedName": {
-                "zh": "国际机场",
-                "en": "خەلقئارا ئايروپورتى\\International Airport"
-            },
-            "character_spacing": 75
-        },
-        "WecQhr": {
-            "num": "02",
-            "services": [
-                "local"
-            ],
-            "parents": [
-                "C4aqb7"
-            ],
-            "children": [
                 "Ie32w4"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
-                ],
-                "tick_direc": "r",
-                "paid_area": true
-            },
-            "loop_pivot": false,
-            "one_line": true,
-            "int_padding": 355,
-            "localisedName": {
-                "zh": "大地窝堡",
-                "en": "دادىۋوپۇ\\Dadiwopu"
-            },
-            "character_spacing": 75
-        },
-        "lineend": {
-            "num": "00",
-            "services": [
-                "local"
-            ],
-            "parents": [
-                "Ie32w4"
-            ],
-            "children": [],
-            "branch": {
-                "left": [],
-                "right": []
-            },
-            "transfer": {
-                "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -170,26 +51,104 @@
             },
             "character_spacing": 75
         },
-        "C4aqb7": {
-            "num": "03",
+        "Ie32w4": {
+            "num": "01",
             "services": [
                 "local"
             ],
             "parents": [
-                "BiIsON"
+                "linestart"
             ],
             "children": [
                 "WecQhr"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "facility": "airport",
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "localisedName": {
+                "zh": "国际机场",
+                "en": "International Airport"
+            },
+            "character_spacing": 75
+        },
+        "WecQhr": {
+            "num": "02",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "Ie32w4"
+            ],
+            "children": [
+                "C4aqb7"
+            ],
+            "branch": {},
+            "transfer": {
+                "groups": [
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "localisedName": {
+                "zh": "大地窝堡",
+                "en": "Dadiwopu"
+            },
+            "character_spacing": 75
+        },
+        "lineend": {
+            "num": "00",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "8cUYTW"
+            ],
+            "children": [],
+            "branch": {},
+            "transfer": {
+                "groups": [
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "localisedName": {
+                "zh": "RIGHT END",
+                "en": "RIGHT END"
+            },
+            "character_spacing": 75
+        },
+        "C4aqb7": {
+            "num": "00",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "WecQhr"
+            ],
+            "children": [
+                "BiIsON"
+            ],
+            "branch": {},
+            "transfer": {
+                "groups": [
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -199,30 +158,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "宣仁墩",
-                "en": "شۈەنرېندۈن\\Xuanrendun"
+                "en": "Xuanrendun"
             },
             "character_spacing": 75
         },
         "BiIsON": {
-            "num": "04",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "eUsvU4"
-            ],
-            "children": [
                 "C4aqb7"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "eUsvU4"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -232,30 +186,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "三工",
-                "en": "سەنگۇڭ\\Sangong"
+                "en": "Sangong"
             },
             "character_spacing": 75
         },
         "eUsvU4": {
-            "num": "05",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "9kZ34b"
-            ],
-            "children": [
                 "BiIsON"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "9kZ34b"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -265,30 +214,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "迎宾路口",
-                "en": "يىڭبىن يولى ئېغىزى\\Yingbin Road Crossing"
+                "en": "Yingbin Road Crossing"
             },
             "character_spacing": 75
         },
         "9kZ34b": {
-            "num": "06",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "NCFBQY"
-            ],
-            "children": [
                 "eUsvU4"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "NCFBQY"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -298,30 +242,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "植物园",
-                "en": "ئۆسۈملۈكلەر باغچىسى\\Botanical Garden"
+                "en": "Botanical Garden"
             },
             "character_spacing": 75
         },
         "NCFBQY": {
-            "num": "07",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "yUfJX1"
-            ],
-            "children": [
                 "9kZ34b"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "yUfJX1"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -331,30 +270,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "体育中心",
-                "en": "تەنتەربىيە مەركىزى\\Sports Center"
+                "en": "Sports Center"
             },
             "character_spacing": 75
         },
         "yUfJX1": {
-            "num": "08",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "fS1N5g"
-            ],
-            "children": [
                 "NCFBQY"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "fS1N5g"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -364,30 +298,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "铁路局",
-                "en": "تۆمۈر يول ئىدارىسى\\Tieluju"
+                "en": "Tieluju"
             },
             "character_spacing": 75
         },
         "fS1N5g": {
-            "num": "09",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "6-YMIU"
-            ],
-            "children": [
                 "yUfJX1"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "6-YMIU"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -397,30 +326,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "小西沟",
-                "en": "شياۋشىگوۋ\\Xiaoxigou"
+                "en": "Xiaoxigou"
             },
             "character_spacing": 75
         },
         "6-YMIU": {
-            "num": "10",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "uWyN3q"
-            ],
-            "children": [
                 "fS1N5g"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "uWyN3q"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -430,30 +354,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "中营工",
-                "en": "جۇڭيىڭگۇڭ\\Zhongyinggong"
+                "en": "Zhongyinggong"
             },
             "character_spacing": 75
         },
         "uWyN3q": {
-            "num": "11",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "ieSJ4X"
-            ],
-            "children": [
                 "6-YMIU"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "ieSJ4X"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -463,30 +382,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "新疆图书馆",
-                "en": "شىنجاڭ كۇتۇپخانىسى\\Xinjiang Library"
+                "en": "Xinjiang Library"
             },
             "character_spacing": 75
         },
         "ieSJ4X": {
-            "num": "12",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "8aIZpT"
-            ],
-            "children": [
                 "uWyN3q"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "8aIZpT"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -496,30 +410,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "八楼",
-                "en": "بالوۋ\\Balou"
+                "en": "Balou"
             },
             "character_spacing": 75
         },
         "8aIZpT": {
-            "num": "13",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "Yo7hDw"
-            ],
-            "children": [
                 "ieSJ4X"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "Yo7hDw"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -529,30 +438,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "王家梁",
-                "en": "ۋاڭجيالياڭ\\Wangjialiang"
+                "en": "Wangjialiang"
             },
             "character_spacing": 75
         },
         "Yo7hDw": {
-            "num": "14",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "z9-4n-"
-            ],
-            "children": [
                 "8aIZpT"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "z9-4n-"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -562,30 +466,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "南湖北路",
-                "en": "نەنخۇ شىمالىي يولى\\Nanhu North Road"
+                "en": "Nanhu North Road"
             },
             "character_spacing": 75
         },
         "z9-4n-": {
-            "num": "15",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "fZofyD"
-            ],
-            "children": [
                 "Yo7hDw"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "fZofyD"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -595,30 +494,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "南湖广场",
-                "en": "نەنخۇ مەيدانى\\Nanhu Square"
+                "en": "Nanhu Square"
             },
             "character_spacing": 75
         },
         "fZofyD": {
-            "num": "16",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "0o-Hpd"
-            ],
-            "children": [
                 "z9-4n-"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "0o-Hpd"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -628,30 +522,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "新兴街",
-                "en": "شىنشىڭ كوچىسى\\Xinxing Street"
+                "en": "Xinxing Street"
             },
             "character_spacing": 75
         },
         "0o-Hpd": {
-            "num": "17",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "3ls7Rn"
-            ],
-            "children": [
                 "fZofyD"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "3ls7Rn"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -661,35 +550,32 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "北门",
-                "en": "بېيمېن\\Beimen"
+                "en": "Beimen"
             },
             "character_spacing": 75
         },
         "3ls7Rn": {
-            "num": "18",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "bzf1Me"
-            ],
-            "children": [
                 "0o-Hpd"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "bzf1Me"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
                     {
                         "lines": [
                             {
                                 "theme": [
-                                    "urumqi",
-                                    "urumqi2",
-                                    "#5fe864",
-                                    "#fff"
+                                    "other",
+                                    "other",
+                                    "#ffcc00",
+                                    "#000"
                                 ],
                                 "name": [
                                     "2号线",
@@ -704,33 +590,28 @@
             },
             "loop_pivot": false,
             "one_line": true,
-            "int_padding": 355,
+            "int_padding": 250,
             "localisedName": {
                 "zh": "南门",
-                "en": "نەنمېن\\Nanmen"
+                "en": "Nanmen"
             },
             "character_spacing": 75
         },
         "bzf1Me": {
-            "num": "19",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "agivsp"
-            ],
-            "children": [
                 "3ls7Rn"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "agivsp"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -740,30 +621,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "二道桥",
-                "en": "ئېرداۋچىياۋ\\Erdaoqiao"
+                "en": "Erdaoqiao"
             },
             "character_spacing": 75
         },
         "agivsp": {
-            "num": "20",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "8cUYTW"
-            ],
-            "children": [
                 "bzf1Me"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "8cUYTW"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -773,30 +649,25 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "新疆大学",
-                "en": "شىنجاڭ داشۆ\\Xinjiang University"
+                "en": "Xinjiang University"
             },
             "character_spacing": 75
         },
         "8cUYTW": {
-            "num": "21",
+            "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "linestart"
-            ],
-            "children": [
                 "agivsp"
             ],
-            "branch": {
-                "left": [],
-                "right": []
-            },
+            "children": [
+                "lineend"
+            ],
+            "branch": {},
             "transfer": {
                 "groups": [
-                    {
-                        "lines": []
-                    }
+                    {}
                 ],
                 "tick_direc": "r",
                 "paid_area": true
@@ -806,7 +677,7 @@
             "int_padding": 355,
             "localisedName": {
                 "zh": "三屯碑",
-                "en": "سەندۇڭبېي\\Santunbei"
+                "en": "Santunbei"
             },
             "character_spacing": 75
         }
@@ -821,8 +692,7 @@
     },
     "line_num": "1",
     "psd_num": "1",
-    "info_panel_type": "gz7w",
-    "notesGZMTR": [],
+    "info_panel_type": "gz1",
     "direction_gz_x": 40,
     "direction_gz_y": 70,
     "coline": {},
@@ -832,5 +702,6 @@
         "left_and_right_factor": 1,
         "bottom_factor": 1
     },
-    "psdLabel": "screen"
+    "psdLabel": "screen",
+    "version": "6.0.5"
 }
