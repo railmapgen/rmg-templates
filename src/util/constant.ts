@@ -37,8 +37,8 @@ export const INVALID_REASON: Record<InvalidReasonType, Translation> = {
     },
     TEMPLATE_SECTION_EMPTY: {
         en: 'Template section is empty',
-        'zh-Hans': '模板部份为空白',
-        'zh-Hant': '範本部份為空白',
+        'zh-Hans': '模板部分为空白',
+        'zh-Hant': '範本部分為空白',
         ja: '雛形が追加されていません',
         ko: '추가된 템플릿이 없습니다',
     },
@@ -67,7 +67,7 @@ export const INVALID_REASON: Record<InvalidReasonType, Translation> = {
         en: 'Configuration file is not uploaded',
         'zh-Hans': '未上传模板配置文件',
         'zh-Hant': '未上載範本設定檔',
-        ja: '設定ファイルがアップロードされていません',
+        ja: '設定文書が送信されていません',
         ko: '설정 파일이 업로드되지 않았습니다',
     },
 };
@@ -79,7 +79,7 @@ export type ReferenceSource = 'STATION_WEB_IMAGE' | 'STATION_WEB_VIDEO' | 'STATI
 export const REFERENCE_SOURCE_DISPLAY_TEXT: Record<ReferenceSource, Translation> = {
     STATION_WEB_IMAGE: {
         en: 'Images taken in the stations on the Internet',
-        'zh-Hans': '互联网上在车站里拍摄的相片',
+        'zh-Hans': '互联网上在车站里拍摄的照片',
         'zh-Hant': '網絡上於車站內拍攝的相片',
         ja: '駅構内で撮影された、インターネット上の写真',
         ko: '역 내부에서 촬영한 인터넷상의 사진',
@@ -92,11 +92,11 @@ export const REFERENCE_SOURCE_DISPLAY_TEXT: Record<ReferenceSource, Translation>
         ko: '역 내부에서 촬영한 인터넷상의 동영상',
     },
     STATION_UPLOAD_IMAGE: {
-        en: 'Images taken in the stations (Upload separately in Issue)',
-        'zh-Hans': '在车站里拍摄的相片（在 Issue 中单独上传）',
-        'zh-Hant': '於車站內拍攝的相片（於 Issue 中另外上載）',
-        ja: '駅構内で撮影した写真（Issue に別途アップロード）',
-        ko: '역 내부에서 촬영한 사진(Issue에 별도로 업로드)',
+        en: 'Images taken in the stations (Upload separately in GitHub issue)',
+        'zh-Hans': '在车站里拍摄的照片（在 GitHub 议题中单独上传）',
+        'zh-Hant': '於車站內拍攝的相片（於 GitHub 議題中另外上載）',
+        ja: '駅構内で撮影した写真（GitHub 課題に別途送信）',
+        ko: '역 내부에서 촬영한 사진(GitHub 이슈에 별도로 업로드)',
     },
     OTHER: {
         en: 'Others (Please indicate below)',
