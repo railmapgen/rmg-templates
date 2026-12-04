@@ -78,28 +78,28 @@ export type ReferenceSource = 'STATION_WEB_IMAGE' | 'STATION_WEB_VIDEO' | 'STATI
 
 export const REFERENCE_SOURCE_DISPLAY_TEXT: Record<ReferenceSource, Translation> = {
     STATION_WEB_IMAGE: {
-        en: 'Images taken in the stations on the Internet',
+        en: 'Images taken in the stations on the internet',
         'zh-Hans': '互联网上在车站里拍摄的照片',
         'zh-Hant': '網絡上於車站內拍攝的相片',
         ja: '駅構内で撮影された、インターネット上の写真',
         ko: '역 내부에서 촬영한 인터넷상의 사진',
     },
     STATION_WEB_VIDEO: {
-        en: 'Video recorded in the stations on the Internet',
+        en: 'Video recorded in the stations on the internet',
         'zh-Hans': '互联网上在车站里拍摄的视频',
         'zh-Hant': '網絡上於車站內錄製的影片',
         ja: '駅構内で撮影された、インターネット上の動画',
         ko: '역 내부에서 촬영한 인터넷상의 동영상',
     },
     STATION_UPLOAD_IMAGE: {
-        en: 'Images taken in the stations (Upload separately in GitHub issue)',
+        en: 'Images taken in the stations (upload separately in GitHub issue)',
         'zh-Hans': '在车站里拍摄的照片（在 GitHub 议题中单独上传）',
         'zh-Hant': '於車站內拍攝的相片（於 GitHub 議題中另外上載）',
         ja: '駅構内で撮影した写真（GitHub 課題に別途送信）',
         ko: '역 내부에서 촬영한 사진(GitHub 이슈에 별도로 업로드)',
     },
     OTHER: {
-        en: 'Others (Please indicate below)',
+        en: 'Others (please indicate below)',
         'zh-Hans': '其他（请于下方注明）',
         'zh-Hant': '其他（請於下方註明）',
         ja: 'その他（以下に記入してください）',
