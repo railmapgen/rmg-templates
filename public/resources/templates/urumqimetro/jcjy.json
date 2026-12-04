@@ -12,7 +12,7 @@
     "padding": 10,
     "branchSpacingPct": 33,
     "direction": "l",
-    "platform_num": "1",
+    "platform_num": "",
     "theme": [
         "urumqi",
         "urumqi1",
@@ -23,11 +23,11 @@
         "机场捷运",
         "Airport MAT"
     ],
-    "current_stn_idx": "JErvDI",
+    "current_stn_idx": "_LjyHE",
     "stn_list": {
         "linestart": {
             "localisedName": {
-                "en": "LEFT END"
+                "en": "RIGHT END"
             },
             "num": "00",
             "services": [
@@ -35,34 +35,7 @@
             ],
             "parents": [],
             "children": [
-                "5YmXlt"
-            ],
-            "transfer": {
-                "groups": [
-                    {}
-                ],
-                "tick_direc": "r",
-                "paid_area": true
-            },
-            "loop_pivot": false,
-            "one_line": true,
-            "int_padding": 355,
-            "character_spacing": 75
-        },
-        "5YmXlt": {
-            "localisedName": {
-                "zh": "国际机场东",
-                "en": "East International Airport"
-            },
-            "num": "01",
-            "services": [
-                "local"
-            ],
-            "parents": [
-                "linestart"
-            ],
-            "children": [
-                "_LjyHE"
+                "JErvDI"
             ],
             "transfer": {
                 "groups": [
@@ -77,20 +50,47 @@
             "character_spacing": 75,
             "branch": {}
         },
-        "JErvDI": {
+        "5YmXlt": {
             "localisedName": {
-                "zh": "国际机场",
-                "en": "International Airport"
+                "zh": "国际机场东",
+                "en": "خەلقئارا ئايروپورتى شەرقى\\East International Airport"
             },
-            "num": "02",
-            "services": [
-                "local"
-            ],
+            "num": "01",
+            "services": [],
             "parents": [
                 "_LjyHE"
             ],
             "children": [
                 "lineend"
+            ],
+            "transfer": {
+                "groups": [
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {},
+            "noServiceType": "under-construction"
+        },
+        "JErvDI": {
+            "localisedName": {
+                "zh": "国际机场",
+                "en": "خەلقئارا ئايروپورتى\\International Airport"
+            },
+            "num": "03",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "linestart"
+            ],
+            "children": [
+                "_LjyHE"
             ],
             "transfer": {
                 "groups": [
@@ -113,7 +113,7 @@
                     }
                 ],
                 "tick_direc": "r",
-                "paid_area": true
+                "paid_area": false
             },
             "loop_pivot": false,
             "one_line": true,
@@ -123,14 +123,14 @@
         },
         "lineend": {
             "localisedName": {
-                "en": "RIGHT END"
+                "en": "LEFT END"
             },
             "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "JErvDI"
+                "5YmXlt"
             ],
             "children": [],
             "transfer": {
@@ -143,22 +143,23 @@
             "loop_pivot": false,
             "one_line": true,
             "int_padding": 355,
-            "character_spacing": 75
+            "character_spacing": 75,
+            "branch": {}
         },
         "_LjyHE": {
             "localisedName": {
                 "zh": "国际机场北",
-                "en": "North International Airport"
+                "en": "خەلقئارا ئايروپورتى شىمالى\\North International Airport"
             },
-            "num": "00",
+            "num": "02",
             "services": [
                 "local"
             ],
             "parents": [
-                "5YmXlt"
+                "JErvDI"
             ],
             "children": [
-                "JErvDI"
+                "5YmXlt"
             ],
             "transfer": {
                 "groups": [
@@ -170,7 +171,8 @@
             "loop_pivot": false,
             "one_line": true,
             "int_padding": 355,
-            "character_spacing": 75
+            "character_spacing": 75,
+            "branch": {}
         }
     },
     "namePosMTR": {
@@ -181,11 +183,11 @@
         "isLegacy": false,
         "terminal": false
     },
-    "line_num": "1",
+    "line_num": "MRT",
     "spanLineNum": true,
     "psd_num": "1",
     "coachNum": "1",
-    "info_panel_type": "gz1",
+    "info_panel_type": "gz7w",
     "direction_gz_x": 40,
     "direction_gz_y": 70,
     "coline": {},
@@ -195,5 +197,6 @@
         "left_and_right_factor": 1,
         "bottom_factor": 1
     },
-    "version": "5.19.13"
+    "version": "5.19.13",
+    "psdLabel": "screen"
 }
