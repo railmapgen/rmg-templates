@@ -70,7 +70,7 @@ export default function TemplateEntryCard(props: TemplateEntryCardProps) {
         ...(company === '' || company === 'new'
             ? []
             : templates.map(template => ({ value: template.filename, label: translateName(template.name) }))),
-        { value: 'new', label: t('Add a line...') },
+        { value: 'new', label: t('Add a line') },
     ];
 
     return (
@@ -122,7 +122,7 @@ export default function TemplateEntryCard(props: TemplateEntryCardProps) {
                                 RMG
                             </Button>
                             <Button variant="light" size="xs" onClick={() => inputRef.current?.click()}>
-                                {t('Local')}
+                                {t('Local file')}
                             </Button>
                             <input ref={inputRef} type="file" accept=".json" onChange={handleFileUpload} />
                         </>

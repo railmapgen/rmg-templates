@@ -53,7 +53,7 @@ export default function OpenIssuesAlert() {
         <Alert
             color="orange"
             className={classes.alert}
-            title={t('Uploaded templates pending for review') + ': ' + openIssues.length}
+            title={t('Uploaded templates pending review') + ': ' + openIssues.length}
             icon={<MdOutlineWarning />}
         >
             <List classNames={{ itemWrapper: classes['item-wrapper'], itemLabel: classes['item-label'] }} withPadding>
