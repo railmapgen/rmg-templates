@@ -70,7 +70,7 @@ export default function TemplateEntryCard(props: TemplateEntryCardProps) {
         ...(company === '' || company === 'new'
             ? []
             : templates.map(template => ({ value: template.filename, label: translateName(template.name) }))),
-        { value: 'new', label: t('Add a line') },
+        { value: 'new', label: t('Add a line...') },
     ];
 
     return (
