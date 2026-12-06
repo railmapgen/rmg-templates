@@ -122,7 +122,7 @@ export default function TemplateEntryCard(props: TemplateEntryCardProps) {
                                 RMG
                             </Button>
                             <Button variant="light" size="xs" onClick={() => inputRef.current?.click()}>
-                                {t('Local')}
+                                {t('Local file')}
                             </Button>
                             <input ref={inputRef} type="file" accept=".json" onChange={handleFileUpload} />
                         </>

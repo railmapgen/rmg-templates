@@ -25,10 +25,10 @@ describe('OptionalLanguageEntries', () => {
             />
         );
 
-        const language1 = screen.getAllByRole('textbox', { name: 'Language' })[0];
+        const language1 = screen.getAllByRole('textbox', { name: 'Translation language' })[0];
         expect(language1).toHaveValue('Korean');
         await user.click(language1);
-        const listbox = screen.getAllByLabelText('Language').find(el => el.role === 'listbox')!;
+        const listbox = screen.getAllByLabelText('Translation language').find(el => el.role === 'listbox')!;
         ['English', 'Simplified Chinese', 'Traditional Chinese', 'Japanese', 'Korean'].forEach(lang => {
             expect(within(listbox).getByText(lang).parentElement).toHaveAttribute('data-combobox-disabled', 'true');
         });
@@ -73,7 +73,7 @@ describe('OptionalLanguageEntries', () => {
             />
         );
 
-        await user.click(screen.getAllByRole('textbox', { name: 'Language' })[0]);
+        await user.click(screen.getAllByRole('textbox', { name: 'Translation language' })[0]);
         await user.click(screen.getAllByText('French')[0]);
         expect(mockCallbacks.onChange).toBeCalledTimes(1);
         expect(mockCallbacks.onChange).toBeCalledWith([
