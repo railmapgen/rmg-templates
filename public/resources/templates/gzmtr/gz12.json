@@ -1,17 +1,17 @@
 {
     "svgWidth": {
         "destination": 1200,
-        "runin": 1100,
-        "railmap": 1100,
+        "runin": 1200,
+        "railmap": 1600,
         "indoor": 1200,
         "platform": 1200
     },
-    "svg_height": 320,
+    "svg_height": 300,
     "style": "gzmtr",
-    "y_pc": 50,
-    "padding": 8,
+    "y_pc": 48,
+    "padding": 2.79,
     "branchSpacingPct": 33,
-    "direction": "r",
+    "direction": "l",
     "platform_num": "4",
     "theme": [
         "guangzhou",
@@ -23,11 +23,11 @@
         "12号线",
         "Line 12"
     ],
-    "current_stn_idx": "S4HPgl",
+    "current_stn_idx": "uEXqmA",
     "stn_list": {
         "linestart": {
             "localisedName": {
-                "en": "LEFT END"
+                "en": "RIGHT END"
             },
             "num": "00",
             "services": [
@@ -35,76 +35,7 @@
             ],
             "parents": [],
             "children": [
-                "S4HPgl"
-            ],
-            "transfer": {
-                "groups": [
-                    {}
-                ],
-                "tick_direc": "r",
-                "paid_area": true
-            },
-            "loop_pivot": false,
-            "one_line": true,
-            "int_padding": 355,
-            "character_spacing": 75
-        },
-        "S4HPgl": {
-            "localisedName": {
-                "zh": "浔峰岗",
-                "en": "Xunfenggang"
-            },
-            "num": "01",
-            "services": [
-                "local"
-            ],
-            "parents": [
-                "linestart"
-            ],
-            "children": [
-                "Cdhuuc"
-            ],
-            "transfer": {
-                "groups": [
-                    {
-                        "lines": [
-                            {
-                                "theme": [
-                                    "guangzhou",
-                                    "gz6",
-                                    "#80225F",
-                                    "#fff"
-                                ],
-                                "name": [
-                                    "6号线",
-                                    "Line 6"
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "tick_direc": "r",
-                "paid_area": true
-            },
-            "loop_pivot": false,
-            "one_line": true,
-            "int_padding": 355,
-            "character_spacing": 75
-        },
-        "Cdhuuc": {
-            "localisedName": {
-                "zh": "浔峰岗北",
-                "en": "Xunfenggang North"
-            },
-            "num": "02",
-            "services": [
-                "local"
-            ],
-            "parents": [
-                "S4HPgl"
-            ],
-            "children": [
-                "HhMfNh"
+                "fs2Nr9"
             ],
             "transfer": {
                 "groups": [
@@ -119,16 +50,126 @@
             "character_spacing": 75,
             "branch": {}
         },
+        "lW63Ml": {
+            "localisedName": {
+                "zh": "大学城南",
+                "en": "Higher Education \\Mega Centre S."
+            },
+            "num": "25",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "8PmINK"
+            ],
+            "children": [
+                "lineend"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz4",
+                                    "#00843D",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "4号线",
+                                    "Line 4"
+                                ]
+                            },
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz7",
+                                    "#97D700",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "7号线",
+                                    "Line 7"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "8PmINK": {
+            "localisedName": {
+                "zh": "大学城北",
+                "en": "Higher Education \\Mega Centre N."
+            },
+            "num": "24",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "weHp35"
+            ],
+            "children": [
+                "lW63Ml"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz4",
+                                    "#00843D",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "4号线",
+                                    "Line 4"
+                                ]
+                            },
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz7",
+                                    "#97D700",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "7号线",
+                                    "Line 7"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
         "lineend": {
             "localisedName": {
-                "en": "RIGHT END"
+                "en": "LEFT END"
             },
             "num": "00",
             "services": [
                 "local"
             ],
             "parents": [
-                "JNdlM_"
+                "lW63Ml"
             ],
             "children": [],
             "transfer": {
@@ -144,20 +185,63 @@
             "character_spacing": 75,
             "branch": {}
         },
-        "HhMfNh": {
+        "weHp35": {
             "localisedName": {
-                "zh": "西洲",
-                "en": "Xizhou"
+                "zh": "官洲",
+                "en": "Guanzhou"
             },
-            "num": "03",
+            "num": "23",
             "services": [
                 "local"
             ],
             "parents": [
-                "Cdhuuc"
+                "QhKv9N"
             ],
             "children": [
-                "2vuYKV"
+                "8PmINK"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz4",
+                                    "#00843D",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "4号线",
+                                    "Line 4"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "QhKv9N": {
+            "localisedName": {
+                "zh": "北山",
+                "en": "Beishan"
+            },
+            "num": "22",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "uEXqmA"
+            ],
+            "children": [
+                "weHp35"
             ],
             "transfer": {
                 "groups": [
@@ -172,20 +256,91 @@
             "character_spacing": 75,
             "branch": {}
         },
-        "2vuYKV": {
+        "uEXqmA": {
             "localisedName": {
-                "zh": "聚龙",
-                "en": "Julong"
+                "zh": "赤沙",
+                "en": "Chisha"
             },
-            "num": "04",
+            "num": "21",
             "services": [
                 "local"
             ],
             "parents": [
-                "HhMfNh"
+                "QimvAJ"
             ],
             "children": [
-                "TvtWDm"
+                "QhKv9N"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz11",
+                                    "#ffb00a",
+                                    "#000"
+                                ],
+                                "name": [
+                                    "11号线",
+                                    "Line 11"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "QimvAJ": {
+            "localisedName": {
+                "zh": "赤沙北",
+                "en": "Chisha North"
+            },
+            "num": "20",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "nHV8sm"
+            ],
+            "children": [
+                "uEXqmA"
+            ],
+            "transfer": {
+                "groups": [
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "nHV8sm": {
+            "localisedName": {
+                "zh": "赤岗",
+                "en": "Chigang"
+            },
+            "num": "19",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "SiDVF3"
+            ],
+            "children": [
+                "QimvAJ"
             ],
             "transfer": {
                 "groups": [
@@ -215,20 +370,20 @@
             "character_spacing": 75,
             "branch": {}
         },
-        "TvtWDm": {
+        "SiDVF3": {
             "localisedName": {
-                "zh": "广州白云站",
-                "en": "Guangzhou Baiyun\\Railway Station"
+                "zh": "赤岗塔",
+                "en": "Chigang Pagoda"
             },
-            "num": "05",
+            "num": "18",
             "services": [
                 "local"
             ],
             "parents": [
-                "2vuYKV"
+                "pRa2HF"
             ],
             "children": [
-                "3Y6ann"
+                "nHV8sm"
             ],
             "transfer": {
                 "groups": [
@@ -243,20 +398,20 @@
             "character_spacing": 75,
             "branch": {}
         },
-        "3Y6ann": {
+        "pRa2HF": {
             "localisedName": {
-                "zh": "棠涌",
-                "en": "Tangchong"
+                "zh": "二沙岛",
+                "en": "Ersha Island"
             },
-            "num": "06",
+            "num": "17",
             "services": [
                 "local"
             ],
             "parents": [
-                "TvtWDm"
+                "MF9vGs"
             ],
             "children": [
-                "OjN7V7"
+                "SiDVF3"
             ],
             "transfer": {
                 "groups": [
@@ -271,20 +426,176 @@
             "character_spacing": 75,
             "branch": {}
         },
-        "OjN7V7": {
+        "MF9vGs": {
             "localisedName": {
-                "zh": "新市墟",
-                "en": "Xinshixu"
+                "zh": "东湖",
+                "en": "Donghu"
             },
-            "num": "07",
+            "num": "16",
             "services": [
                 "local"
             ],
             "parents": [
-                "3Y6ann"
+                "cmi0bB"
             ],
             "children": [
-                "USec0z"
+                "pRa2HF"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz6",
+                                    "#80225f",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "6号线",
+                                    "Line 6"
+                                ]
+                            },
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz10",
+                                    "#7d9cc0",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "10号线",
+                                    "Line 10"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "cmi0bB": {
+            "localisedName": {
+                "zh": "烈士陵园",
+                "en": "Martyrs' Park"
+            },
+            "num": "15",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "wQwA6g"
+            ],
+            "children": [
+                "MF9vGs"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz1",
+                                    "#f3d03e",
+                                    "#000"
+                                ],
+                                "name": [
+                                    "1号线",
+                                    "Line 1"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "lines": []
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "wQwA6g": {
+            "localisedName": {
+                "zh": "建设六马路",
+                "en": "Jianshe 6th Road"
+            },
+            "num": "14",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "0QlP-a"
+            ],
+            "children": [
+                "cmi0bB"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz5",
+                                    "#c5003e",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "5号线",
+                                    "Line 5"
+                                ]
+                            },
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz13",
+                                    "#8e8c13",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "13号线",
+                                    "Line 13"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "0QlP-a": {
+            "localisedName": {
+                "zh": "麓湖",
+                "en": "Luhu Lake"
+            },
+            "num": "13",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "0jS4m4"
+            ],
+            "children": [
+                "wQwA6g"
             ],
             "transfer": {
                 "groups": [
@@ -299,7 +610,134 @@
             "character_spacing": 75,
             "branch": {}
         },
-        "USec0z": {
+        "0jS4m4": {
+            "localisedName": {
+                "zh": "中医药大学",
+                "en": "Guangzhou University \\of Chinese Medicine"
+            },
+            "num": "12",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "je6fT6"
+            ],
+            "children": [
+                "0QlP-a"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz11",
+                                    "#ffb00a",
+                                    "#000"
+                                ],
+                                "name": [
+                                    "11号线",
+                                    "Line 11"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "je6fT6": {
+            "localisedName": {
+                "zh": "柯子岭",
+                "en": "Keziling"
+            },
+            "num": "11",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "Op_ejZ"
+            ],
+            "children": [
+                "0jS4m4"
+            ],
+            "transfer": {
+                "groups": [
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "Op_ejZ": {
+            "localisedName": {
+                "zh": "景泰",
+                "en": "Jingtai"
+            },
+            "num": "10",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "nOL1py"
+            ],
+            "children": [
+                "je6fT6"
+            ],
+            "transfer": {
+                "groups": [
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "nOL1py": {
+            "localisedName": {
+                "zh": "广州体育馆",
+                "en": "Guangzhou Gymnasium"
+            },
+            "num": "09",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "XuZLyv"
+            ],
+            "children": [
+                "Op_ejZ"
+            ],
+            "transfer": {
+                "groups": [
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "XuZLyv": {
             "localisedName": {
                 "zh": "白云文化广场",
                 "en": "Baiyun Culture Square"
@@ -309,10 +747,10 @@
                 "local"
             ],
             "parents": [
-                "OjN7V7"
+                "b9Tw-8"
             ],
             "children": [
-                "JNdlM_"
+                "nOL1py"
             ],
             "transfer": {
                 "groups": [
@@ -322,7 +760,7 @@
                                 "theme": [
                                     "guangzhou",
                                     "gz2",
-                                    "#00629B",
+                                    "#00629b",
                                     "#fff"
                                 ],
                                 "name": [
@@ -342,20 +780,63 @@
             "character_spacing": 75,
             "branch": {}
         },
-        "JNdlM_": {
+        "b9Tw-8": {
             "localisedName": {
-                "zh": "广州体育馆",
-                "en": "Guangzhou Gymnasium"
+                "zh": "新市墟",
+                "en": "Xinshixu"
             },
-            "num": "09",
+            "num": "07",
             "services": [
                 "local"
             ],
             "parents": [
-                "USec0z"
+                "z67AlT"
             ],
             "children": [
-                "lineend"
+                "XuZLyv"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz14",
+                                    "#81312f",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "14号线",
+                                    "Line 14"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "z67AlT": {
+            "localisedName": {
+                "zh": "棠涌",
+                "en": "Tangchong"
+            },
+            "num": "06",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "FcYCKk"
+            ],
+            "children": [
+                "b9Tw-8"
             ],
             "transfer": {
                 "groups": [
@@ -367,7 +848,211 @@
             "loop_pivot": false,
             "one_line": true,
             "int_padding": 355,
-            "character_spacing": 75
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "FcYCKk": {
+            "localisedName": {
+                "zh": "广州白云站",
+                "en": "Guangzhou Baiyun\\Railway Station"
+            },
+            "num": "05",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "Exgtq9"
+            ],
+            "children": [
+                "z67AlT"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": []
+                    },
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gdcj",
+                                    "#255aa8",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "城际",
+                                    "Intercity"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "Exgtq9": {
+            "localisedName": {
+                "zh": "聚龙",
+                "en": "Julong"
+            },
+            "num": "04",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "H3qqzh"
+            ],
+            "children": [
+                "FcYCKk"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz8",
+                                    "#008c95",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "8号线",
+                                    "Line 8"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "H3qqzh": {
+            "localisedName": {
+                "zh": "西洲",
+                "en": "Xizhou"
+            },
+            "num": "03",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "O_2MJC"
+            ],
+            "children": [
+                "Exgtq9"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz13",
+                                    "#8e8c13",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "13号线",
+                                    "Line 13"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "O_2MJC": {
+            "localisedName": {
+                "zh": "浔峰岗北",
+                "en": "Xunfenggang North"
+            },
+            "num": "02",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "fs2Nr9"
+            ],
+            "children": [
+                "H3qqzh"
+            ],
+            "transfer": {
+                "groups": [
+                    {}
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
+        },
+        "fs2Nr9": {
+            "localisedName": {
+                "zh": "浔峰岗",
+                "en": "Xunfenggang"
+            },
+            "num": "01",
+            "services": [
+                "local"
+            ],
+            "parents": [
+                "linestart"
+            ],
+            "children": [
+                "O_2MJC"
+            ],
+            "transfer": {
+                "groups": [
+                    {
+                        "lines": [
+                            {
+                                "theme": [
+                                    "guangzhou",
+                                    "gz6",
+                                    "#80225f",
+                                    "#fff"
+                                ],
+                                "name": [
+                                    "6号线",
+                                    "Line 6"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tick_direc": "r",
+                "paid_area": true
+            },
+            "loop_pivot": false,
+            "one_line": true,
+            "int_padding": 355,
+            "character_spacing": 75,
+            "branch": {}
         }
     },
     "namePosMTR": {
@@ -380,16 +1065,17 @@
     },
     "line_num": "12",
     "spanLineNum": true,
-    "psd_num": "17",
-    "coachNum": "4",
+    "psd_num": "1",
+    "coachNum": "1",
     "info_panel_type": "gz7w",
-    "direction_gz_x": 62,
-    "direction_gz_y": 82,
+    "direction_gz_x": 37,
+    "direction_gz_y": 81,
     "coline": {},
     "loop": false,
     "loop_info": {
         "bank": true,
         "left_and_right_factor": 1,
         "bottom_factor": 1
-    }
+    },
+    "psdLabel": "platform"
 }
