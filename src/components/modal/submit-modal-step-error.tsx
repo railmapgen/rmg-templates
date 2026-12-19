@@ -19,7 +19,7 @@ export default function SubmitModalStepError(props: SubmitModalStepErrorProps) {
     return (
         <>
             <Stack gap="xs" className={classes['step-body']}>
-                <Text>{t('Your inputs contain the following errors. Please fix it before submitting.')}</Text>
+                <Text>{t('Your inputs contain the following errors. Please fix them before submitting.')}</Text>
 
                 {companyErrors.length > 0 && (
                     <>
@@ -37,7 +37,7 @@ export default function SubmitModalStepError(props: SubmitModalStepErrorProps) {
                 {Object.values(templateErrors).flat().length > 0 && (
                     <>
                         <Title order={3} size="h5">
-                            {t('Templates')}
+                            {t('Template')}
                         </Title>
                         <List size="sm" withPadding aria-label={t('List of template errors')}>
                             {Object.entries(templateErrors).map(([item, errors]) => (

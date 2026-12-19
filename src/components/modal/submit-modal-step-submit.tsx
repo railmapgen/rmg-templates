@@ -39,7 +39,7 @@ export default function SubmitModalStepSubmit(props: SubmitModalStepSubmitProps)
     return (
         <>
             <Stack gap="xs" className={classes['step-body']}>
-                <Text>{t('Follow the instructions below to open an Issue') + ':'}</Text>
+                <Text>{t('Follow the instructions below to open an issue') + ':'}</Text>
                 <List type="ordered" withPadding>
                     <List.Item>
                         {t('Open')}{' '}
