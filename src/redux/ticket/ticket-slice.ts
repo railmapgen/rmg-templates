@@ -2,13 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { CompanyEntry, TemplateEntry } from '../../package';
 import { convertCompanyEntry, convertTemplateEntry } from './ticket-converters';
 import { InvalidReasonType } from '../../util/constant';
-import {
-    LanguageCode,
-    OPTIONAL_LANGUAGES,
-    SUPPORTED_LANGUAGES,
-    SupportedLanguageCode,
-    Translation,
-} from '@railmapgen/rmg-translate';
+import { LanguageCode, SUPPORTED_LANGUAGES, SupportedLanguageCode, Translation } from '@railmapgen/rmg-translate';
 
 export interface TemplateTicketEntry {
     id: string;
@@ -26,7 +20,12 @@ export const initTemplateEntry = (): TemplateTicketEntry => ({
     newLine: '',
     majorUpdate: false,
     templateName: { en: '', 'zh-Hans': '', 'zh-Hant': '' },
-    optionalName: OPTIONAL_LANGUAGES.map(l => [l, '']),
+    // Keep default ticket prefill scoped to ja/ko instead of every UI optional language;
+    // fr/es/ru and other languages remain selectable via optional-language-entries.tsx.
+    optionalName: [
+        ['ja', ''],
+        ['ko', ''],
+    ],
     param: undefined,
 });
 
