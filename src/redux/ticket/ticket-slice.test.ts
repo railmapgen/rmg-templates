@@ -1,5 +1,5 @@
 import rootReducer from '../index';
-import ticketReducer, { addTemplate, setTemplateLineById, TicketState } from './ticket-slice';
+import ticketReducer, { addTemplate, setTemplateLineById, type TicketState } from './ticket-slice';
 
 const realStore = rootReducer.getState();
 

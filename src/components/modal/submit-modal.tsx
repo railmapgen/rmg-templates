@@ -1,14 +1,14 @@
-import classes from './submit-modal.module.css';
+import { Modal, Stepper } from '@mantine/core';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRootSelector } from '../../redux';
-import { useEffect, useState } from 'react';
-import { InvalidReasonType } from '../../util/constant';
 import { ticketSelectors } from '../../redux/ticket/ticket-slice';
+import type { InvalidReasonType } from '../../util/constant';
+import { getInitialJustification, type JustificationUpdateHandler } from './justification';
+import classes from './submit-modal.module.css';
 import SubmitModalStepError from './submit-modal-step-error';
 import SubmitModalStepJustification from './submit-modal-step-justification';
 import SubmitModalStepSubmit from './submit-modal-step-submit';
-import { getInitialJustification, JustificationUpdateHandler } from './justification';
-import { Modal, Stepper } from '@mantine/core';
 
 interface SubmitModalProps {
     isOpen: boolean;
@@ -41,15 +41,9 @@ export default function SubmitModal(props: SubmitModalProps) {
             setCompanyErrors(ticketSelectors.getCompanyErrors(ticket));
             setTemplateErrors(ticketSelectors.getTemplateErrors(ticket));
 
-            const majorJustificationsHolder = ticketSelectors
-                .getMajorUpdateNames(ticket, templateList)
-                .reduce<Record<string, string>>(
-                    (acc, cur) => ({
-                        ...acc,
-                        [cur]: '',
-                    }),
-                    {}
-                );
+            const majorJustificationsHolder: Record<string, string> = Object.fromEntries(
+                ticketSelectors.getMajorUpdateNames(ticket, templateList).map(cur => [cur, ''])
+            );
             handleUpdateJustification('majorUpdateComments', majorJustificationsHolder);
         } else {
             // reset modal

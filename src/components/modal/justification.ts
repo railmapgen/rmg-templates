@@ -1,4 +1,4 @@
-import { REFERENCE_SOURCE_DISPLAY_TEXT, ReferenceSource } from '../../util/constant';
+import { REFERENCE_SOURCE_DISPLAY_TEXT, type ReferenceSource } from '../../util/constant';
 
 export type Justification = {
     hasDiagramInStation: boolean;

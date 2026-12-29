@@ -1,8 +1,8 @@
-import { renderHook } from '../../test-utils';
-import rootReducer, { RootStore } from '../../redux';
+import { act, type RenderHookResult } from '@testing-library/react';
+import rootReducer, { type RootStore } from '../../redux';
 import { createTestStore } from '../../setupTests';
-import useTemplates, { IUseTemplates } from './use-templates';
-import { act, RenderHookResult } from '@testing-library/react';
+import { renderHook } from '../../test-utils';
+import useTemplates, { type IUseTemplates } from './use-templates';
 
 const realStore = rootReducer.getState();
 let mockStore: RootStore;
@@ -37,7 +37,7 @@ describe('useTempaltes', () => {
     it('Can fetch templates from remote and add to cache', async () => {
         global.fetch = mockFetch.mockResolvedValue({ json: () => Promise.resolve([{ filename: 'gf', name: {} }]) });
 
-        let renderHookResult: RenderHookResult<IUseTemplates, any>;
+        let renderHookResult!: RenderHookResult<IUseTemplates, any>;
         await act(async () => {
             renderHookResult = renderHook(() => useTemplates('fmetro'), { store: mockStore });
         });
@@ -48,7 +48,7 @@ describe('useTempaltes', () => {
 
         // receive result
 
-        const { templates } = renderHookResult!.result.current;
+        const { templates } = renderHookResult.result.current;
         expect(templates).toHaveLength(1);
         expect(templates).toContainEqual(expect.objectContaining({ filename: 'gf' }));
 
