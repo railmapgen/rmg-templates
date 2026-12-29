@@ -1,12 +1,12 @@
-import classes from './templates-grid.module.css';
+import { Avatar, AvatarGroup, Card, LoadingOverlay, SimpleGrid, Text, Title } from '@mantine/core';
+import { RMPageBody } from '@railmapgen/mantine-components';
+import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
+import type { TemplateEntry } from '../../package';
 import { useRootSelector } from '../../redux';
 import useTemplates from '../hooks/use-templates';
 import useTranslatedName from '../hooks/use-translated-name';
-import { useTranslation } from 'react-i18next';
-import { TemplateEntry } from '../../package';
-import { RMPageBody } from '@railmapgen/mantine-components';
-import { Avatar, AvatarGroup, Card, LoadingOverlay, SimpleGrid, Text, Title } from '@mantine/core';
-import clsx from 'clsx';
+import classes from './templates-grid.module.css';
 
 interface TemplatesGridProps {
     selectedTemplate?: TemplateEntry;
@@ -62,7 +62,7 @@ export default function TemplatesGrid(props: TemplatesGridProps) {
                                             src={`https://github.com/${author}.png`}
                                             alt={author}
                                             name={author}
-                                            title={t('View all templates authored by') + ' ' + author}
+                                            title={`${t('View all templates authored by')} ${author}`}
                                             color="initials"
                                         />
                                     )

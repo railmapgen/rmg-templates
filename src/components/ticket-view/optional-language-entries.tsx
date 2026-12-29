@@ -1,8 +1,8 @@
-import { LANGUAGE_NAMES, LanguageCode, SUPPORTED_LANGUAGES } from '@railmapgen/rmg-translate';
-import { MdAdd, MdDeleteOutline } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import useTranslatedName from '../hooks/use-translated-name';
 import { ActionIcon, Box, Button, Fieldset, Flex, Group, Select, TextInput } from '@mantine/core';
+import { LANGUAGE_NAMES, type LanguageCode, SUPPORTED_LANGUAGES } from '@railmapgen/rmg-translate';
+import { useTranslation } from 'react-i18next';
+import { MdAdd, MdDeleteOutline } from 'react-icons/md';
+import useTranslatedName from '../hooks/use-translated-name';
 
 interface OptionalLanguageEntriesProps {
     optionalName: [LanguageCode, string][];
@@ -51,7 +51,7 @@ export default function OptionalLanguageEntries(props: OptionalLanguageEntriesPr
     ) : (
         <Fieldset legend={t('Multi-languages')}>
             {optionalName.map(([lang, name], idx, arr) => (
-                <Flex key={idx} pt={4} align="center" data-testid={'entry-card-stack-' + lang}>
+                <Flex key={idx} pt={4} align="center" data-testid={`entry-card-stack-${lang}`}>
                     <Group gap="xs" flex={1} grow>
                         <Select
                             size="xs"

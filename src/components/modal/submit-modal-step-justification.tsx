@@ -1,16 +1,16 @@
-import classes from './submit-modal.module.css';
+import { Button, Group, NativeSelect, Stack, Text, Textarea, TextInput } from '@mantine/core';
+import { RMLabelledSegmentedControl } from '@railmapgen/mantine-components';
 import { useTranslation } from 'react-i18next';
 import { MdChevronRight } from 'react-icons/md';
-import { REFERENCE_SOURCE_DISPLAY_TEXT, ReferenceSource } from '../../util/constant';
+import { REFERENCE_SOURCE_DISPLAY_TEXT, type ReferenceSource } from '../../util/constant';
 import useTranslatedName from '../hooks/use-translated-name';
 import {
     isJustificationValid,
-    Justification,
-    JustificationUpdateHandler,
+    type Justification,
+    type JustificationUpdateHandler,
     meetAcceptanceCriteria,
 } from './justification';
-import { Button, Group, NativeSelect, Stack, Text, Textarea, TextInput } from '@mantine/core';
-import { RMLabelledSegmentedControl } from '@railmapgen/mantine-components';
+import classes from './submit-modal.module.css';
 
 const urlValidator = (url: string): boolean => !!url.match(/^https?:\/\//)?.[0];
 const TRUE = 'true';

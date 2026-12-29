@@ -1,7 +1,7 @@
-import { useTranslation } from 'react-i18next';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { RMEnvBadge, RMWindowHeader } from '@railmapgen/mantine-components';
 import { Title } from '@mantine/core';
+import { RMEnvBadge, RMWindowHeader } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useTranslation } from 'react-i18next';
 
 const VersionBadge = () => {
     const environment = rmgRuntime.getEnv();
@@ -26,7 +26,7 @@ export const TicketWindowHeader = () => {
 
     return (
         <RMWindowHeader>
-            <Title>{t('RMG Templates') + ' - ' + t('Upload')}</Title>
+            <Title>{`${t('RMG Templates')} - ${t('Upload')}`}</Title>
             <VersionBadge />
         </RMWindowHeader>
     );
@@ -37,7 +37,7 @@ export const PickerWindowHeader = () => {
 
     return (
         <RMWindowHeader isAppClipHeader>
-            <Title>{t('RMG Templates') + ' - ' + t('Selector')}</Title>
+            <Title>{`${t('RMG Templates')} - ${t('Selector')}`}</Title>
         </RMWindowHeader>
     );
 };
