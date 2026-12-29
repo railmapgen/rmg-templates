@@ -1,7 +1,7 @@
-import { render } from '../../test-utils';
-import SubmitModalStepJustification from './submit-modal-step-justification';
 import { screen } from '@testing-library/react';
-import { getInitialJustification, Justification } from './justification';
+import { render } from '../../test-utils';
+import { getInitialJustification, type Justification } from './justification';
+import SubmitModalStepJustification from './submit-modal-step-justification';
 
 const mockCallbacks = {
     onJustificationUpdate: vi.fn(),
