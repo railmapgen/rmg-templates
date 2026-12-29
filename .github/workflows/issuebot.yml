@@ -42,6 +42,16 @@ jobs:
       # Only (re)render templates whose param actually changed in the bot commit,
       # or whose previews are missing (first run, or a previous render failure).
       # Editing an issue without changing a param does not regenerate its images.
+      # The bot branch may predate the preview tooling (or carry an older copy),
+      # while this workflow always runs from main. Restore the tooling scripts
+      # from main into the working tree, unstaged, so they are never committed
+      # to the bot branch.
+      - name: Restore preview tooling from main
+        shell: bash
+        run: |
+          git checkout origin/main -- tooling/render-templates.mjs tooling/preview-comment.mjs tooling/package.json tooling/package-lock.json
+          git restore --staged tooling/render-templates.mjs tooling/preview-comment.mjs tooling/package.json tooling/package-lock.json
+
       - name: Determine templates to render
         id: render-list
         shell: bash
@@ -127,6 +137,7 @@ jobs:
           PULL_REQUEST_UPDATE: true
 
       - name: Comment previews on issue
+        continue-on-error: true
         if: steps.render.outcome == 'success' && steps.render.outputs.count != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -137,6 +148,7 @@ jobs:
         run: node ./tooling/preview-comment.mjs
 
       - name: Comment preview failure on issue
+        continue-on-error: true
         if: steps.render.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
