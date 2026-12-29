@@ -1,17 +1,17 @@
+import { Group, Select, Stack, TextInput, Title } from '@mantine/core';
+import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
+import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from '@railmapgen/rmg-translate';
 import { useTranslation } from 'react-i18next';
 import { useRootDispatch, useRootSelector } from '../../redux';
-import useTranslatedName from '../hooks/use-translated-name';
 import {
     setCompany,
     setCompanyNameByLang,
     setCompanyOptionalName,
     setNewCompany,
 } from '../../redux/ticket/ticket-slice';
-import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from '@railmapgen/rmg-translate';
-import OptionalLanguageEntries from './optional-language-entries';
 import useCompanyOptions from '../hooks/use-company-options';
-import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Group, Select, Stack, TextInput, Title } from '@mantine/core';
+import useTranslatedName from '../hooks/use-translated-name';
+import OptionalLanguageEntries from './optional-language-entries';
 
 export default function CompanySection() {
     const { t } = useTranslation();

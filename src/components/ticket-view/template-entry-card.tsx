@@ -1,14 +1,14 @@
-import classes from './template-entry-card.module.css';
-import { TemplateTicketEntry } from '../../redux/ticket/ticket-slice';
-import useTranslatedName from '../hooks/use-translated-name';
-import { useTranslation } from 'react-i18next';
-import { ChangeEvent, useRef } from 'react';
-import { readFileAsText } from '../../util/utils';
-import { MdInsertDriveFile } from 'react-icons/md';
-import { LANGUAGE_NAMES, LanguageCode, SUPPORTED_LANGUAGES } from '@railmapgen/rmg-translate';
-import useTemplates from '../hooks/use-templates';
-import OptionalLanguageEntries from './optional-language-entries';
 import { Button, Card, CloseButton, Group, NativeSelect, Stack, Text, TextInput } from '@mantine/core';
+import { LANGUAGE_NAMES, type LanguageCode, SUPPORTED_LANGUAGES } from '@railmapgen/rmg-translate';
+import { type ChangeEvent, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdInsertDriveFile } from 'react-icons/md';
+import type { TemplateTicketEntry } from '../../redux/ticket/ticket-slice';
+import { readFileAsText } from '../../util/utils';
+import useTemplates from '../hooks/use-templates';
+import useTranslatedName from '../hooks/use-translated-name';
+import OptionalLanguageEntries from './optional-language-entries';
+import classes from './template-entry-card.module.css';
 
 interface TemplateEntryCardProps {
     company: string;

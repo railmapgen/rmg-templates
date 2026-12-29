@@ -79,7 +79,7 @@ Node 24 in CI; the tooling scripts rely on `node --experimental-transform-types`
 
 - `npm install` — install dependencies. There is no nested package to build first.
 - `npm run dev` — Vite dev server; the app is at `http://localhost:5173/rmg-templates/` (note the base path). Routes are hash routes: `#/`, `#/new`, `#/import`.
-- `npm run lint` — ESLint (with Prettier as a rule) over `src/` only. `npm run lint:fix` to autofix. Note this repo has not moved to Biome yet, unlike RMG and rmg-palette; do not assume their lint setup applies here.
+- `npm run lint` — Biome check (format, lint, and assist) over `src/`, using the same rules as RMG and rmg-palette. `npm run lint:fix` to autofix.
 - `npm test` — Vitest + coverage over `src/`, including the data sanity checks. Run this for any `public/resources/` change.
 - `npx vitest run src/path/to/file.test.tsx` — a focused test.
 - `npm run build` — `tsc` + Vite production build.

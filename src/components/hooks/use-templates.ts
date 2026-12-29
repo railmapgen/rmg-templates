@@ -1,6 +1,6 @@
-import { useRootDispatch, useRootSelector } from '../../redux';
-import { TemplateEntry } from '../../package';
 import { useEffect, useState } from 'react';
+import type { TemplateEntry } from '../../package';
+import { useRootDispatch, useRootSelector } from '../../redux';
 import { setTemplateListByCompany } from '../../redux/app/app-slice';
 
 export interface IUseTemplates {
@@ -22,7 +22,7 @@ export default function useTemplates(company: string): IUseTemplates {
             setResult(templateList[company]);
         } else {
             setIsLoading(true);
-            fetch('/rmg-templates/resources/templates/' + company + '/00config.json')
+            fetch(`/rmg-templates/resources/templates/${company}/00config.json`)
                 .then(res => res.json() as Promise<TemplateEntry[]>)
                 .then(templates => {
                     setResult(templates);
