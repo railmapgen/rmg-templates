@@ -31,14 +31,22 @@ const api = async (method, path, body) => {
 
 const buildBody = async () => {
     if (RENDER_FAILED) {
-        return [
-            MARKER,
-            '⚠️ Rendering preview images for this contribution failed, so there is no preview to check here.',
-            '',
-            `Maintainers: see the [workflow run](${RUN_URL}) for details. The template data and pull request are unaffected.`,
-        ].join('\n');
+        return {
+            rendered: 0,
+            images: 0,
+            body: [
+                MARKER,
+                '⚠️ Rendering preview images for this contribution failed, so there is no preview to check here.',
+                '',
+                `Maintainers: see the [workflow run](${RUN_URL}) for details. The template data and pull request are unaffected.`,
+            ].join('\n'),
+        };
     }
-    const rendered = JSON.parse(await readFile(MANIFEST, 'utf-8'));
+    // No manifest when nothing was (re)rendered this run; existing previews
+    // are still collected below so a missing comment can self-heal.
+    const rendered = await readFile(MANIFEST, 'utf-8')
+        .then(JSON.parse)
+        .catch(() => []);
     // Templates whose param did not change are not re-rendered; include their
     // existing previews so the comment always shows the full set in the issue.
     const manifest = [...rendered];
@@ -70,12 +78,23 @@ const buildBody = async () => {
         const url = `https://raw.githubusercontent.com/${repo}/${PREVIEW_SHA}/${path}`;
         lines.push('', `**${canvas}**`, '', `![${currentTemplate} ${canvas}](${url})`);
     }
-    return lines.join('\n');
+    return { body: lines.join('\n'), rendered: rendered.length, images: manifest.length };
 };
 
-const body = await buildBody();
+const { body, rendered, images } = await buildBody();
 const comments = await api('GET', `/repos/${repo}/issues/${ISSUE_NUMBER}/comments?per_page=100`);
 const existing = comments.find(comment => comment.body?.includes(MARKER));
+// Nothing rendered and the comment already shows previews: leave it untouched
+// instead of churning its updated-at on every null edit. If the comment is
+// missing or still a failure warning, fall through and (re)post it.
+if (!RENDER_FAILED && rendered === 0 && existing?.body?.includes('![')) {
+    console.log(`Preview comment ${existing.id} on issue #${ISSUE_NUMBER} already up to date`);
+    process.exit(0);
+}
+if (!RENDER_FAILED && images === 0) {
+    console.log('No previews to comment');
+    process.exit(0);
+}
 if (existing) {
     await api('PATCH', `/repos/${repo}/issues/comments/${existing.id}`, { body });
     console.log(`Updated preview comment ${existing.id} on issue #${ISSUE_NUMBER}`);
