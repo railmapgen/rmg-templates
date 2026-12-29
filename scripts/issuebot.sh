@@ -33,6 +33,8 @@ git commit -m "#$ISSUE_NUMBER $ISSUE_TITLE" --author="$USER_LOGIN <$USER_ID+$USE
 GITHASH=$(git log -n 1 --pretty=%H)
 AFFECTED_FILES=$(echo $BOT_RUN_LOG | grep --color=never "AFFECTED_FILES")
 node ./tooling/generate-review-url.js "$GITHASH" "$AFFECTED_FILES" >> $GITHUB_OUTPUT
+# Expose affected templates (company/line.json, comma-separated) for preview rendering
+echo "AFFECTED_FILES=$(echo "$AFFECTED_FILES" | sed 's/^AFFECTED_FILES=(//; s/)$//')" >> $GITHUB_OUTPUT
 
 # Push
 git push --set-upstream origin $BRANCH_NAME
