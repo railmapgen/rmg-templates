@@ -1,4 +1,4 @@
-import { LanguageCode, Translation } from '@railmapgen/rmg-translate';
+import type { LanguageCode, Translation } from '@railmapgen/rmg-translate';
 import { useTranslation } from 'react-i18next';
 
 export default function useTranslatedName(): (name: Translation) => string {

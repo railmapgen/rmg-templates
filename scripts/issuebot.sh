@@ -23,9 +23,13 @@ BRANCH_NAME="bot-$ISSUE_NUMBER"
 npm run patch
 BOT_RUN_LOG=$(npm run issuebot)
 
-# Commit
+# Commit (skip on a null update, so preview rendering can still run)
 git add .
-git commit -m "#$ISSUE_NUMBER $ISSUE_TITLE" --author="$USER_LOGIN <$USER_ID+$USER_LOGIN@users.noreply.github.com>"
+if git diff --cached --quiet; then
+  echo "Nothing to commit"
+else
+  git commit -m "#$ISSUE_NUMBER $ISSUE_TITLE" --author="$USER_LOGIN <$USER_ID+$USER_LOGIN@users.noreply.github.com>"
+fi
 
 # No need to build to check -- covered by PR code check
 
@@ -33,6 +37,8 @@ git commit -m "#$ISSUE_NUMBER $ISSUE_TITLE" --author="$USER_LOGIN <$USER_ID+$USE
 GITHASH=$(git log -n 1 --pretty=%H)
 AFFECTED_FILES=$(echo $BOT_RUN_LOG | grep --color=never "AFFECTED_FILES")
 node ./tooling/generate-review-url.js "$GITHASH" "$AFFECTED_FILES" >> $GITHUB_OUTPUT
+# Expose affected templates (company/line.json, comma-separated) for preview rendering
+echo "AFFECTED_FILES=$(echo "$AFFECTED_FILES" | sed 's/^AFFECTED_FILES=(//; s/)$//')" >> $GITHUB_OUTPUT
 
 # Push
 git push --set-upstream origin $BRANCH_NAME

@@ -1,6 +1,6 @@
+import { RMPage } from '@railmapgen/mantine-components';
 import PageHeader from './page-header';
 import TemplatesGrid from './templates-grid';
-import { RMPage } from '@railmapgen/mantine-components';
 
 export default function TemplatesView() {
     return (
