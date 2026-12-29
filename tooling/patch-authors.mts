@@ -1,7 +1,7 @@
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { opendir, readFile, writeFile } from 'fs/promises';
-import { execSync } from 'child_process';
+import { execSync } from 'node:child_process';
+import { opendir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -16,14 +16,17 @@ const patch = async () => {
             const { filename, uploadBy, authors } = config[i];
             const filePath = path.join(dir.path, company.name, filename);
             console.log(`Patching ${filePath}`);
-            const result = String(execSync(`git log --pretty="format:%an" "${filePath}.json"`))
-                .split('\n')
-                .concat(authors?.toReversed() ?? [])
-                .concat(uploadBy)
-                .toReversed()
-                .filter(author => !!author && author !== 'github-actions[bot]')
-                .map(author => (author === 'Chito Wong' ? 'wongchito' : author))
-                .reduce<string[]>((acc, cur) => (acc.includes(cur) ? acc : [...acc, cur]), []);
+            const result = [
+                ...new Set(
+                    String(execSync(`git log --pretty="format:%an" "${filePath}.json"`))
+                        .split('\n')
+                        .concat(authors?.toReversed() ?? [])
+                        .concat(uploadBy)
+                        .toReversed()
+                        .filter(author => !!author && author !== 'github-actions[bot]')
+                        .map(author => (author === 'Chito Wong' ? 'wongchito' : author))
+                ),
+            ];
             console.log(result);
             config[i].authors = result;
             if (uploadBy !== undefined) {
