@@ -1,8 +1,8 @@
-import { lazy } from 'react';
-import { PickerWindowHeader, TicketWindowHeader, WindowHeader } from './window-header';
-import { HashRouter, Route, Routes } from 'react-router-dom';
-import { RMErrorBoundary, RMMantineProvider, RMWindow } from '@railmapgen/mantine-components';
 import { LoadingOverlay } from '@mantine/core';
+import { RMErrorBoundary, RMMantineProvider, RMWindow } from '@railmapgen/mantine-components';
+import { lazy } from 'react';
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import { PickerWindowHeader, TicketWindowHeader, WindowHeader } from './window-header';
 
 const TemplatesView = lazy(() => import('./templates-view/templates-view'));
 const AppClipView = lazy(() => import('./templates-view/app-clip-view'));

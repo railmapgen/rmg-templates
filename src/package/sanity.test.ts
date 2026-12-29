@@ -1,6 +1,6 @@
+import { LANGUAGE_NAMES } from '@railmapgen/rmg-translate';
 import coreCompanyConfig from '../../public/resources/core-company-config.json';
 import otherCompanyConfig from '../../public/resources/other-company-config.json';
-import { LANGUAGE_NAMES } from '@railmapgen/rmg-translate';
 
 const translationAssertion = (nameObj: any) => {
     expect(typeof nameObj).toBe('object');

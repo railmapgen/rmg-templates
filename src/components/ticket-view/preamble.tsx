@@ -1,6 +1,6 @@
-import { useTranslation } from 'react-i18next';
-import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
 import { List, Text, Title } from '@mantine/core';
+import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import { useTranslation } from 'react-i18next';
 
 export default function Preamble() {
     const { t } = useTranslation();

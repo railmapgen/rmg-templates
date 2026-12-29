@@ -1,4 +1,4 @@
-import { Translation } from '@railmapgen/rmg-translate';
+import type { Translation } from '@railmapgen/rmg-translate';
 
 export enum Events {
     APP_LOAD = 'APP_LOAD',
