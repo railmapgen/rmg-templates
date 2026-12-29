@@ -1,8 +1,8 @@
-import classes from './submit-modal.module.css';
-import { useTranslation } from 'react-i18next';
-import { INVALID_REASON, InvalidReasonType } from '../../util/constant';
-import useTranslatedName from '../hooks/use-translated-name';
 import { Button, Group, List, Stack, Text, Title } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+import { INVALID_REASON, type InvalidReasonType } from '../../util/constant';
+import useTranslatedName from '../hooks/use-translated-name';
+import classes from './submit-modal.module.css';
 
 interface SubmitModalStepErrorProps {
     companyErrors: InvalidReasonType[];
@@ -19,14 +19,14 @@ export default function SubmitModalStepError(props: SubmitModalStepErrorProps) {
     return (
         <>
             <Stack gap="xs" className={classes['step-body']}>
-                <Text>{t('Your inputs contain the following errors. Please fix it before submitting.')}</Text>
+                <Text>{t('Your inputs contain the following errors. Please fix them before submitting.')}</Text>
 
                 {companyErrors.length > 0 && (
                     <>
                         <Title order={3} size="h5">
                             {t('Railway company')}
                         </Title>
-                        <List size="sm" withPadding aria-label="List of company errors">
+                        <List size="sm" withPadding aria-label={t('List of company errors')}>
                             {companyErrors.map((e, i) => (
                                 <List.Item key={i}>{translateName(INVALID_REASON[e])}</List.Item>
                             ))}
@@ -37,12 +37,12 @@ export default function SubmitModalStepError(props: SubmitModalStepErrorProps) {
                 {Object.values(templateErrors).flat().length > 0 && (
                     <>
                         <Title order={3} size="h5">
-                            {t('Templates')}
+                            {t('Template')}
                         </Title>
-                        <List size="sm" withPadding aria-label="List of template errors">
+                        <List size="sm" withPadding aria-label={t('List of template errors')}>
                             {Object.entries(templateErrors).map(([item, errors]) => (
                                 <List.Item key={item}>
-                                    {item}
+                                    {item === 'Overall' ? t('Overall') : `${t('Line')} ${item.slice('Line '.length)}`}
                                     <List size="sm" withPadding>
                                         {errors.map((e, i) => (
                                             <List.Item key={i}>{translateName(INVALID_REASON[e])}</List.Item>

@@ -1,6 +1,6 @@
-import { CompanyEntry } from '../../package';
-import { Translation } from '@railmapgen/rmg-translate';
 import { logger } from '@railmapgen/rmg-runtime';
+import type { Translation } from '@railmapgen/rmg-translate';
+import type { CompanyEntry } from '../../package';
 
 export const convertCompanyEntry = (companyEntry: CompanyEntry): HTMLDetailsElement => {
     const element = document.createElement('details');
@@ -9,7 +9,7 @@ export const convertCompanyEntry = (companyEntry: CompanyEntry): HTMLDetailsElem
     element.setAttribute('line', '00config');
 
     const summary = document.createElement('summary');
-    summary.textContent = 'New company: ' + companyEntry.name.en;
+    summary.textContent = `New company: ${companyEntry.name.en}`;
     element.append(summary);
 
     const nameBlock = document.createElement('details');
@@ -28,7 +28,7 @@ export const convertTemplateEntry = (company: string, line: string, major: boole
     element.setAttribute('major', major.toString());
 
     const summary = document.createElement('summary');
-    summary.textContent = `${company}/${line}` + (major ? '(M)' : '');
+    summary.textContent = `${company}/${line}${major ? '(M)' : ''}`;
     element.append(summary);
 
     const nameBlock = document.createElement('details');

@@ -1,7 +1,7 @@
-import { render } from '../../test-utils';
 import { screen, within } from '@testing-library/react';
-import OptionalLanguageEntries from './optional-language-entries';
 import { userEvent } from '@testing-library/user-event';
+import { render } from '../../test-utils';
+import OptionalLanguageEntries from './optional-language-entries';
 
 const mockCallbacks = {
     onChange: vi.fn(),
@@ -25,10 +25,12 @@ describe('OptionalLanguageEntries', () => {
             />
         );
 
-        const language1 = screen.getAllByRole('textbox', { name: 'Language' })[0];
+        const language1 = screen.getAllByRole('textbox', { name: 'Translation language' })[0];
         expect(language1).toHaveValue('Korean');
         await user.click(language1);
-        const listbox = screen.getAllByLabelText('Language').find(el => el.role === 'listbox')!;
+        const listbox = screen
+            .getAllByLabelText('Translation language')
+            .find(el => el.role === 'listbox') as HTMLElement;
         ['English', 'Simplified Chinese', 'Traditional Chinese', 'Japanese', 'Korean'].forEach(lang => {
             expect(within(listbox).getByText(lang).parentElement).toHaveAttribute('data-combobox-disabled', 'true');
         });
@@ -73,7 +75,7 @@ describe('OptionalLanguageEntries', () => {
             />
         );
 
-        await user.click(screen.getAllByRole('textbox', { name: 'Language' })[0]);
+        await user.click(screen.getAllByRole('textbox', { name: 'Translation language' })[0]);
         await user.click(screen.getAllByText('French')[0]);
         expect(mockCallbacks.onChange).toBeCalledTimes(1);
         expect(mockCallbacks.onChange).toBeCalledWith([

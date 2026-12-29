@@ -1,14 +1,13 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { CompanyEntry, TemplateEntry } from '../../package';
-import { convertCompanyEntry, convertTemplateEntry } from './ticket-converters';
-import { InvalidReasonType } from '../../util/constant';
 import {
-    LanguageCode,
-    OPTIONAL_LANGUAGES,
+    type LanguageCode,
     SUPPORTED_LANGUAGES,
-    SupportedLanguageCode,
-    Translation,
+    type SupportedLanguageCode,
+    type Translation,
 } from '@railmapgen/rmg-translate';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { CompanyEntry, TemplateEntry } from '../../package';
+import type { InvalidReasonType } from '../../util/constant';
+import { convertCompanyEntry, convertTemplateEntry } from './ticket-converters';
 
 export interface TemplateTicketEntry {
     id: string;
@@ -26,7 +25,12 @@ export const initTemplateEntry = (): TemplateTicketEntry => ({
     newLine: '',
     majorUpdate: false,
     templateName: { en: '', 'zh-Hans': '', 'zh-Hant': '' },
-    optionalName: OPTIONAL_LANGUAGES.map(l => [l, '']),
+    // Keep default ticket prefill scoped to ja/ko instead of every UI optional language;
+    // fr/es/ru and other languages remain selectable via optional-language-entries.tsx.
+    optionalName: [
+        ['ja', ''],
+        ['ko', ''],
+    ],
     param: undefined,
 });
 
@@ -86,13 +90,9 @@ const ticketSlice = createSlice({
 
             // populate line names
             if (name) {
-                nextEntry.templateName = SUPPORTED_LANGUAGES.reduce(
-                    (acc, cur) => ({
-                        ...acc,
-                        [cur]: name[cur] ?? '',
-                    }),
-                    {} as Record<SupportedLanguageCode, string>
-                );
+                nextEntry.templateName = Object.fromEntries(
+                    SUPPORTED_LANGUAGES.map(cur => [cur, name[cur] ?? ''])
+                ) as Record<SupportedLanguageCode, string>;
                 nextEntry.optionalName = (Object.entries(name) as [LanguageCode, string][]).filter(
                     ([lang]) => !SUPPORTED_LANGUAGES.includes(lang as any)
                 );
@@ -174,16 +174,10 @@ export const ticketSelectors = {
         return state.templates.map(entry => {
             const line = entry.line === 'new' ? entry.newLine : entry.line;
             const major = entry.line !== 'new' && entry.majorUpdate;
-            const name = [...Object.entries(entry.templateName), ...entry.optionalName].reduce<Translation>(
-                (acc, cur) => {
-                    const value = cur[1].trim();
-                    if (value) {
-                        return { ...acc, [cur[0]]: value };
-                    } else {
-                        return acc;
-                    }
-                },
-                {}
+            const name: Translation = Object.fromEntries(
+                [...Object.entries(entry.templateName), ...entry.optionalName]
+                    .map(([lang, value]) => [lang, value.trim()])
+                    .filter(([, value]) => value)
             );
 
             return convertTemplateEntry(company, line, major, name, entry.param);
@@ -210,18 +204,18 @@ export const ticketSelectors = {
         const { templates } = state;
 
         if (templates.length === 0) {
-            result['Overall'].push('TEMPLATE_SECTION_EMPTY');
+            result.Overall.push('TEMPLATE_SECTION_EMPTY');
         }
 
         if (templates.some(entry => !entry.line || (entry.line === 'new' && !entry.newLine))) {
-            result['Overall'].push('TEMPLATE_CODE_UNDEFINED');
+            result.Overall.push('TEMPLATE_CODE_UNDEFINED');
         }
 
         if (
             new Set(templates.map(entry => (entry.line === 'new' ? entry.newLine : entry.line))).size !==
             templates.length
         ) {
-            result['Overall'].push('TEMPLATE_CODE_DUPLICATED');
+            result.Overall.push('TEMPLATE_CODE_DUPLICATED');
         }
 
         templates.forEach(entry => {
@@ -233,7 +227,7 @@ export const ticketSelectors = {
             if (!entry.param) {
                 errors.push('TEMPLATE_PARAM_UNDEFINED');
             }
-            result['Line ' + entry.line || entry.newLine] = errors;
+            result[`Line ${entry.line}` || entry.newLine] = errors;
         });
 
         return result;

@@ -1,6 +1,9 @@
+import { Button, LoadingOverlay, Stack, Title } from '@mantine/core';
+import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { MdAdd } from 'react-icons/md';
 import { useRootDispatch, useRootSelector } from '../../redux';
-import TemplateEntryCard from './template-entry-card';
 import {
     addTemplate,
     removeTemplate,
@@ -10,12 +13,9 @@ import {
     setTemplateOptionalNameById,
     setTemplateParamById,
 } from '../../redux/ticket/ticket-slice';
-import { MdAdd } from 'react-icons/md';
-import useTemplates from '../hooks/use-templates';
 import RmgParamAppClip from '../app-clip/rmg-param-app-clip';
-import { useState } from 'react';
-import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Button, LoadingOverlay, Stack, Title } from '@mantine/core';
+import useTemplates from '../hooks/use-templates';
+import TemplateEntryCard from './template-entry-card';
 
 export default function TemplatesSection() {
     const { t } = useTranslation();

@@ -1,8 +1,8 @@
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { mkdir, readFile, writeFile } from 'fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { CompanyEntry, TemplateEntry } from '../src/package';
+import type { CompanyEntry, TemplateEntry } from '../src/package';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const resourcesPath = path.join(__dirname, '../public/resources');
@@ -48,7 +48,7 @@ const writeTemplateConfig = async (company: string) => {
     await writeFile(configPath, JSON.stringify(templateConfig, null, 4));
 };
 
-const updateConfig = async (company: string, line: string, major: boolean, name: any) => {
+const updateConfig = async (_company: string, line: string, _major: boolean, name: any) => {
     console.log('Updating line config', line);
     if (templateConfig.some(config => config.filename === line)) {
         templateConfig = templateConfig.map(config => {
@@ -102,13 +102,13 @@ const updateCompanyConfig = async (company: string, name: Record<string, any>) =
         const templateConfigPath = path.join(templatesPath, company, '00config.json');
         await writeFile(templateConfigPath, JSON.stringify([], null, 4));
     } catch {
-        console.warn('Failed to create directory for company=' + company);
+        console.warn(`Failed to create directory for company=${company}`);
     }
 };
 
 const updateTemplate = async (company: string, line: string, param: any) => {
     console.log('Updating line', line);
-    const filePath = path.join(templatesPath, company, line + '.json');
+    const filePath = path.join(templatesPath, company, `${line}.json`);
     await writeFile(filePath, JSON.stringify(param, null, 4));
 };
 
@@ -121,7 +121,7 @@ const start = async () => {
     // validate
     const distinctCompanies = new Set(items.map(item => item.company));
     if (distinctCompanies.size !== 1) {
-        throw new Error('Cannot handle more than 1 company in an issue. Companies found: ' + distinctCompanies);
+        throw new Error(`Cannot handle more than 1 company in an issue. Companies found: ${distinctCompanies}`);
     }
 
     // add new company if needed
@@ -157,7 +157,7 @@ const start = async () => {
     // print affected files
     const affectedFiles = items
         .filter(({ line }) => line !== '00config' && line !== '_config')
-        .map(({ line }) => targetCompany + '/' + line + '.json');
+        .map(({ line }) => `${targetCompany}/${line}.json`);
     console.log(`AFFECTED_FILES=(${affectedFiles})`);
 };
 

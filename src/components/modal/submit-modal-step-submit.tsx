@@ -1,9 +1,9 @@
-import classes from './submit-modal.module.css';
-import { useTranslation } from 'react-i18next';
-import { GITHUB_ISSUE_PREAMBLE } from '../../util/constant';
-import { MdChevronLeft, MdContentCopy, MdOpenInNew } from 'react-icons/md';
-import { getMarkdownTable, Justification } from './justification';
 import { Anchor, Button, Group, List, Stack, Text } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+import { MdChevronLeft, MdContentCopy, MdOpenInNew } from 'react-icons/md';
+import { GITHUB_ISSUE_PREAMBLE } from '../../util/constant';
+import { getMarkdownTable, type Justification } from './justification';
+import classes from './submit-modal.module.css';
 
 interface SubmitModalStepSubmitProps {
     companyName: string;
@@ -29,7 +29,7 @@ export default function SubmitModalStepSubmit(props: SubmitModalStepSubmitProps)
     const manualSearchParams = new URLSearchParams({
         template: 'new-templates-request.md',
         labels: 'resources',
-        title: 'Resources: New templates of ' + companyName,
+        title: `Resources: New templates of ${companyName}`,
     });
 
     const handleCopy = async () => {
@@ -39,7 +39,7 @@ export default function SubmitModalStepSubmit(props: SubmitModalStepSubmitProps)
     return (
         <>
             <Stack gap="xs" className={classes['step-body']}>
-                <Text>{t('Follow the instructions below to open an Issue') + ':'}</Text>
+                <Text>{`${t('Follow the instructions below to open an issue')}:`}</Text>
                 <List type="ordered" withPadding>
                     <List.Item>
                         {t('Open')}{' '}
