@@ -1,5 +1,11 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { CompanyEntry, coreCompanyConfig, coreTemplateList, otherCompanyConfig, TemplateEntry } from '../../package';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import {
+    type CompanyEntry,
+    coreCompanyConfig,
+    coreTemplateList,
+    otherCompanyConfig,
+    type TemplateEntry,
+} from '../../package';
 
 interface AppState {
     coreCompanyConfig: CompanyEntry[];

@@ -1,17 +1,17 @@
+import { Alert, Button, Divider, Group, LoadingOverlay } from '@mantine/core';
+import { RMPage, RMPageFooter } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdErrorOutline } from 'react-icons/md';
+import { useSearchParams } from 'react-router-dom';
+import type { TemplateEntry } from '../../package';
+import { useRootSelector } from '../../redux';
+import { Events } from '../../util/constant';
+import useTranslatedName from '../hooks/use-translated-name';
 import classes from './app-clip-view.module.css';
 import PageHeader from './page-header';
 import TemplatesGrid from './templates-grid';
-import { useRootSelector } from '../../redux';
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Events } from '../../util/constant';
-import { useSearchParams } from 'react-router-dom';
-import { TemplateEntry } from '../../package';
-import useTranslatedName from '../hooks/use-translated-name';
-import { Alert, Button, Divider, Group, LoadingOverlay } from '@mantine/core';
-import { RMPage, RMPageFooter } from '@railmapgen/mantine-components';
-import { MdErrorOutline } from 'react-icons/md';
 
 const CHANNEL_PREFIX = 'rmg-templates-bridge--';
 
@@ -65,7 +65,7 @@ export default function AppClipView() {
 
         const companyName =
             [...coreCompanyConfig, ...otherCompanyConfig].find(company => company.id === selectedCompany)?.name ?? {};
-        const displayName = translateName(companyName) + ' ' + translateName(templateName);
+        const displayName = `${translateName(companyName)} ${translateName(templateName)}`;
 
         try {
             setIsLoading(true);
