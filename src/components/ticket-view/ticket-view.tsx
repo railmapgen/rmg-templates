@@ -1,16 +1,16 @@
+import { Button, Divider, Group } from '@mantine/core';
+import { RMPage, RMPageBody, RMPageFooter } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import CompanySection from './company-section';
-import TemplatesSection from './templates-section';
 import { useRootDispatch } from '../../redux';
 import { resetTicket } from '../../redux/ticket/ticket-slice';
-import rmgRuntime from '@railmapgen/rmg-runtime';
 import { Events } from '../../util/constant';
-import { useState } from 'react';
 import SubmitModal from '../modal/submit-modal';
-import Preamble from './preamble';
-import { RMPage, RMPageBody, RMPageFooter } from '@railmapgen/mantine-components';
-import { Button, Divider, Group } from '@mantine/core';
+import CompanySection from './company-section';
 import OpenIssuesAlert from './open-issues-alert';
+import Preamble from './preamble';
+import TemplatesSection from './templates-section';
 
 export default function TicketView() {
     const { t } = useTranslation();

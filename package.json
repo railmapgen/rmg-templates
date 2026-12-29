@@ -11,7 +11,7 @@
         "@mantine/hooks": "^8.3.10",
         "@railmapgen/mantine-components": "^0.2.4",
         "@railmapgen/rmg-runtime": "^12.0.4",
-        "@railmapgen/rmg-translate": "^3.5.5",
+        "@railmapgen/rmg-translate": "^3.6.0",
         "@reduxjs/toolkit": "^2.11.2",
         "clsx": "^2.1.1",
         "date-fns": "^4.1.0",
@@ -23,8 +23,7 @@
         "react-router-dom": "^7.11.0"
     },
     "devDependencies": {
-        "@eslint/eslintrc": "^3.3.3",
-        "@eslint/js": "^9.39.2",
+        "@biomejs/biome": "2.6.12",
         "@testing-library/jest-dom": "^6.9.1",
         "@testing-library/react": "^16.3.1",
         "@testing-library/user-event": "^14.6.1",
@@ -34,16 +33,11 @@
         "@types/react-router-dom": "^5.3.3",
         "@vitejs/plugin-react": "^5.1.2",
         "@vitest/coverage-v8": "^4.0.16",
-        "eslint": "^9.39.2",
-        "eslint-plugin-prettier": "^5.5.4",
-        "eslint-plugin-react": "^7.37.5",
         "jsdom": "^27.4.0",
         "postcss": "^8.5.6",
         "postcss-preset-mantine": "^1.18.0",
         "postcss-simple-vars": "^7.0.1",
-        "prettier": "^3.7.4",
         "typescript": "^5.9.3",
-        "typescript-eslint": "^8.51.0",
         "vite": "^7.3.0",
         "vitest": "^4.0.16"
     },
@@ -51,11 +45,12 @@
         "dev": "vite --host",
         "build": "tsc && vite build",
         "test": "vitest run --coverage",
-        "lint": "eslint src",
-        "lint:fix": "eslint src --fix",
+        "lint": "biome check",
+        "lint:fix": "biome check --write",
         "issuebot": "node --experimental-transform-types ./tooling/issuebot.mts",
         "patch": "node --experimental-transform-types ./tooling/patch-authors.mts",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "render": "node ./tooling/render-templates.mjs"
     },
-    "version": "2.1.30"
+    "version": "2.1.33"
 }

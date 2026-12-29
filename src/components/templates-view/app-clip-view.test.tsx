@@ -1,8 +1,8 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import rootReducer from '../../redux';
 import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import AppClipView from './app-clip-view';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
 
 const realStore = rootReducer.getState();
 const mockStore = createTestStore({

@@ -1,7 +1,7 @@
-import { useRootSelector } from '../../redux';
+import type { ComboboxData } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
+import { useRootSelector } from '../../redux';
 import useTranslatedName from './use-translated-name';
-import { ComboboxData } from '@mantine/core';
 
 export default function useCompanyOptions(): ComboboxData {
     const { t, i18n } = useTranslation();

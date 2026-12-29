@@ -4,6 +4,11 @@ on:
   issues:
     types: [opened, edited]
 
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
 jobs:
   updateTemplates:
     runs-on: ubuntu-latest
@@ -30,6 +35,85 @@ jobs:
           USER_ID: ${{ github.event.issue.user.id }}
         id: bot
 
+      # Render preview images of the contributed templates with Playwright driving
+      # PRD RMG, following rmp-gallery: previews are committed to the bot branch
+      # and embedded in an issue comment. A rendering failure must not block the
+      # contribution, so these steps are continue-on-error and report on the issue.
+      # Only (re)render templates whose param actually changed in the bot commit,
+      # or whose previews are missing (first run, or a previous render failure).
+      # Editing an issue without changing a param does not regenerate its images.
+      - name: Determine templates to render
+        id: render-list
+        shell: bash
+        env:
+          AFFECTED_FILES: ${{ steps.bot.outputs.AFFECTED_FILES }}
+        run: |
+          CHANGED=$(git diff --name-only HEAD^ HEAD -- public/resources/templates)
+          : > "$RUNNER_TEMP/render-list.txt"
+          IFS=',' read -ra FILES <<< "$AFFECTED_FILES"
+          for file in "${FILES[@]}"; do
+            [ -z "$file" ] && continue
+            param="public/resources/templates/$file"
+            company="${file%%/*}"
+            line="$(basename "$file" .json)"
+            if grep -qx "$param" <<< "$CHANGED" || ! compgen -G "public/resources/previews/$company/$line-*.png" > /dev/null; then
+              echo "$param" >> "$RUNNER_TEMP/render-list.txt"
+            fi
+          done
+          echo "Templates to render:"
+          cat "$RUNNER_TEMP/render-list.txt"
+          echo "count=$(grep -c . "$RUNNER_TEMP/render-list.txt" || true)" >> $GITHUB_OUTPUT
+
+      - name: Install fallback fonts
+        if: steps.render-list.outputs.count != '0'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji
+
+      - name: Cache Playwright browsers
+        if: steps.render-list.outputs.count != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('tooling/package-lock.json') }}
+
+      - name: Install Playwright
+        if: steps.render-list.outputs.count != '0'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+        working-directory: tooling
+
+      - name: Render template previews
+        id: render
+        if: steps.render-list.outputs.count != '0'
+        continue-on-error: true
+        shell: bash
+        env:
+          AFFECTED_FILES: ${{ steps.bot.outputs.AFFECTED_FILES }}
+        run: |
+          set +e
+          mapfile -t TEMPLATES < "$RUNNER_TEMP/render-list.txt"
+          echo "Rendering previews for: ${TEMPLATES[*]}"
+          node ./tooling/render-templates.mjs "$RUNNER_TEMP/preview-manifest.json" "${TEMPLATES[@]}"
+          status=$?
+          echo "count=$(jq 'length' "$RUNNER_TEMP/preview-manifest.json" 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+          exit $status
+
+      - name: Commit previews
+        id: previews
+        if: steps.render.outcome == 'success' && steps.render.outputs.count != '0'
+        shell: bash
+        run: |
+          git add public/resources/previews
+          if git diff --cached --quiet; then
+            echo "Previews unchanged"
+          else
+            git commit -m "#${{ github.event.issue.number }} Add template preview images"
+            git push origin bot-${{ github.event.issue.number }}
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+
       - name: pull-request-action
         uses: vsoch/pull-request-action@master
         env:
@@ -41,6 +125,27 @@ jobs:
           PULL_REQUEST_TITLE: ${{ github.event.issue.title }}
           PULL_REQUEST_BODY: "Hi, I'm the rmg bot updating ${{ github.event.issue.title }} on behalf of ${{ github.event.issue.user.login }}.\nThis should fix #${{ github.event.issue.number }}\n\n${{ steps.bot.outputs.REVIEW_URLS }}"
           PULL_REQUEST_UPDATE: true
+
+      - name: Comment previews on issue
+        continue-on-error: true
+        if: steps.render.outcome == 'success' && steps.render.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PREVIEW_SHA: ${{ steps.previews.outputs.sha }}
+          MANIFEST: ${{ runner.temp }}/preview-manifest.json
+          AFFECTED_FILES: ${{ steps.bot.outputs.AFFECTED_FILES }}
+        run: node ./tooling/preview-comment.mjs
+
+      - name: Comment preview failure on issue
+        continue-on-error: true
+        if: steps.render.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RENDER_FAILED: '1'
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node ./tooling/preview-comment.mjs
 
       # - name: Trigger check
         # run: |
