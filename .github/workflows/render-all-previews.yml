@@ -1,0 +1,324 @@
+name: Render all template previews
+
+# One-time backfill for #2783: render preview images for every existing
+# template, not just ones touched by a contribution issue. Manually
+# dispatched only. Kept dispatch-only after the backfill so a future RMG
+# style/font change can regenerate all previews the same way.
+#
+# Templates are sharded across matrix jobs (rendering drives PRD RMG with
+# Playwright, ~509 templates), each shard uploads its previews as an
+# artifact, and a final job assembles them into a single PR. A template
+# that fails to render is listed in the PR body and on #2783 instead of
+# failing the whole run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: 'Only render templates whose path contains this text (empty = all)'
+        type: string
+        default: ''
+      shard_size:
+        description: 'Templates per shard job'
+        type: number
+        default: 30
+      create_pr:
+        description: 'Assemble results into a PR (disable for a test run)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: render-all-previews
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.shards.outputs.matrix }}
+      total: ${{ steps.shards.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enumerate templates and shard them
+        id: shards
+        shell: bash
+        env:
+          FILTER: ${{ inputs.filter }}
+          SHARD_SIZE: ${{ inputs.shard_size }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          templates = sorted(
+              str(p)
+              for p in pathlib.Path('public/resources/templates').glob('*/*.json')
+              if p.name != '00config.json'
+          )
+          filter_text = os.environ.get('FILTER', '')
+          if filter_text:
+              templates = [t for t in templates if filter_text in t]
+          shard_size = max(1, int(float(os.environ.get('SHARD_SIZE') or 30)))
+          shards = [
+              {'index': i, 'templates': templates[start:start + shard_size]}
+              for i, start in enumerate(range(0, len(templates), shard_size))
+          ]
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'template-list.json').write_text(
+              json.dumps(templates, indent=4)
+          )
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"matrix={json.dumps({'include': shards})}\n")
+              out.write(f"total={len(templates)}\n")
+          print(f"{len(templates)} template(s) in {len(shards)} shard(s) of up to {shard_size}")
+          PY
+
+      - name: Upload template list
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-list
+          path: ${{ runner.temp }}/template-list.json
+          retention-days: 7
+
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.total != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install fallback fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('tooling/package-lock.json') }}
+
+      - name: Install Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+        working-directory: tooling
+
+      - name: Render shard previews
+        id: render
+        continue-on-error: true
+        shell: bash
+        env:
+          SHARD_TEMPLATES: ${{ toJSON(matrix.templates) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          templates = json.loads(os.environ['SHARD_TEMPLATES'])
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'shard-list.txt').write_text(
+              '\n'.join(templates) + '\n'
+          )
+          print(f"Shard renders {len(templates)} template(s)")
+          PY
+          mapfile -t TEMPLATES < "$RUNNER_TEMP/shard-list.txt"
+          set +e
+          node ./tooling/render-templates.mjs "$RUNNER_TEMP/preview-manifest.json" "${TEMPLATES[@]}" \
+            2>&1 | tee "$RUNNER_TEMP/render.log"
+          status=${PIPESTATUS[0]}
+          echo "Render exit status: $status"
+          exit $status
+
+      - name: Stage shard output
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/shard-output"
+          if [ -d public/resources/previews ]; then
+            cp -r public/resources/previews "$RUNNER_TEMP/shard-output/previews"
+          fi
+          cp "$RUNNER_TEMP/preview-manifest.json" "$RUNNER_TEMP/shard-output/" 2>/dev/null || echo '[]' > "$RUNNER_TEMP/shard-output/preview-manifest.json"
+          cp "$RUNNER_TEMP/render.log" "$RUNNER_TEMP/shard-output/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/shard-list.txt" "$RUNNER_TEMP/shard-output/" 2>/dev/null || true
+          find "$RUNNER_TEMP/shard-output" -name '*.png' | wc -l
+
+      - name: Upload shard previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews-shard-${{ matrix.index }}
+          path: ${{ runner.temp }}/shard-output
+          retention-days: 7
+          if-no-files-found: ignore
+
+  assemble:
+    needs: [prepare, render]
+    if: always() && needs.prepare.result == 'success' && needs.prepare.outputs.total != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: '0'
+
+      - name: Download template list
+        uses: actions/download-artifact@v4
+        with:
+          name: template-list
+          path: ${{ runner.temp }}/template-list
+
+      - name: Download shard previews
+        uses: actions/download-artifact@v4
+        with:
+          pattern: previews-shard-*
+          path: ${{ runner.temp }}/shards
+
+      - name: Assemble previews and summary
+        id: assemble
+        shell: bash
+        env:
+          CREATE_PR: ${{ inputs.create_pr }}
+          FILTER: ${{ inputs.filter }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, shutil
+
+          runner_temp = pathlib.Path(os.environ['RUNNER_TEMP'])
+          templates = json.loads((runner_temp / 'template-list' / 'template-list.json').read_text())
+          previews_root = pathlib.Path('public/resources/previews')
+
+          rendered = {}  # (company, line) -> [preview paths]
+          failures = {}  # template path -> error message
+          for shard in sorted((runner_temp / 'shards').glob('previews-shard-*')):
+              manifest_path = shard / 'preview-manifest.json'
+              if manifest_path.exists():
+                  for entry in json.loads(manifest_path.read_text()):
+                      rendered.setdefault((entry['company'], entry['line']), []).append(entry['path'])
+              log_path = shard / 'render.log'
+              if log_path.exists():
+                  for match in re.finditer(r'Attempt 2 failed for (.+?): (.+)', log_path.read_text()):
+                      failures[match.group(1)] = match.group(2)
+
+          # Copy shard PNGs in, clearing each rendered template's old previews
+          # first so a removed canvas does not leave a stale image. Templates
+          # that failed keep whatever previews they already had.
+          for (company, line) in rendered:
+              company_dir = previews_root / company
+              if company_dir.exists():
+                  for existing in company_dir.glob(f'{line}-*.png'):
+                      existing.unlink()
+          copied = 0
+          for shard in sorted((runner_temp / 'shards').glob('previews-shard-*')):
+              shard_previews = shard / 'previews'
+              if not shard_previews.exists():
+                  continue
+              for png in shard_previews.rglob('*.png'):
+                  dest = previews_root / png.relative_to(shard_previews)
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(png, dest)
+                  copied += 1
+
+          def template_key(path):
+              parts = pathlib.Path(path).parts
+              return parts[-2], pathlib.Path(path).stem
+
+          missing = [
+              t for t in templates
+              if template_key(t) not in rendered and t not in failures
+          ]
+
+          lines = [
+              '## Preview backfill summary',
+              '',
+              f"- Templates in scope: {len(templates)}"
+              + (f" (filter: `{os.environ['FILTER']}`)" if os.environ.get('FILTER') else ''),
+              f"- Rendered: {len(rendered)} template(s), {copied} preview PNG(s)",
+              f"- Failed: {len(failures)} template(s)",
+              f"- Missing (shard did not report): {len(missing)} template(s)",
+              f"- Workflow run: {os.environ['RUN_URL']}",
+          ]
+          if failures:
+              lines += ['', '### Failed templates', '']
+              lines += [f'- `{path}` — {error}' for path, error in sorted(failures.items())]
+          if missing:
+              lines += ['', '### Missing templates', '']
+              lines += [f'- `{path}`' for path in missing]
+          summary = '\n'.join(lines) + '\n'
+          (runner_temp / 'summary.md').write_text(summary)
+          print(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              out.write(summary)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"rendered={len(rendered)}\n")
+              out.write(f"failed={len(failures)}\n")
+              out.write(f"missing={len(missing)}\n")
+          PY
+
+      - name: Commit previews and open PR
+        if: inputs.create_pr
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH='#2783-all-template-previews'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B "$BRANCH"
+          git add public/resources/previews
+          if git diff --cached --quiet; then
+            echo 'Previews unchanged, nothing to commit'
+          else
+            git commit -m '#2783 Add preview images for all existing templates'
+          fi
+          git fetch origin "$BRANCH" 2>/dev/null || true
+          git push --force-with-lease origin "$BRANCH"
+
+          {
+            echo 'Related to #2783'
+            echo
+            echo 'Preview images rendered for all existing templates by the manually dispatched Render all template previews workflow, driving PRD RMG with Playwright on GitHub Actions runners (fonts-noto-cjk installed, so Chinese names use the Noto Sans CJK SC fallback from railmapgen/rmg#838).'
+            echo
+            cat "$RUNNER_TEMP/summary.md"
+          } > "$RUNNER_TEMP/pr-body.md"
+
+          PR_NUMBER=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --body-file "$RUNNER_TEMP/pr-body.md"
+            echo "Updated PR #$PR_NUMBER"
+          else
+            gh pr create \
+              --head "$BRANCH" \
+              --base main \
+              --title '#2783 Add preview images for all existing templates' \
+              --body-file "$RUNNER_TEMP/pr-body.md"
+          fi
+          gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url' > "$RUNNER_TEMP/pr-url.txt"
+          cat "$RUNNER_TEMP/pr-url.txt"
+
+      - name: Comment summary on issue
+        if: inputs.create_pr
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo 'Preview backfill workflow finished.'
+            echo
+            if [ -f "$RUNNER_TEMP/pr-url.txt" ]; then
+              echo "PR: $(cat "$RUNNER_TEMP/pr-url.txt")"
+              echo
+            fi
+            cat "$RUNNER_TEMP/summary.md"
+          } > "$RUNNER_TEMP/issue-comment.md"
+          gh issue comment 2783 --body-file "$RUNNER_TEMP/issue-comment.md"
