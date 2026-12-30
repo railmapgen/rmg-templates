@@ -41,12 +41,16 @@ jobs:
       # contribution, so these steps are continue-on-error and report on the issue.
       # Only (re)render templates whose param actually changed in the bot commit,
       # or whose previews are missing (first run, or a previous render failure).
-      # Editing an issue without changing a param does not regenerate its images.
+      # Editing an issue without changing a param does not regenerate its images,
+      # unless the issue carries the rerender-previews label: that forces a
+      # re-render of all its templates, e.g. after an RMG font/style change
+      # makes existing previews stale. Remove the label once re-rendered.
       - name: Determine templates to render
         id: render-list
         shell: bash
         env:
           AFFECTED_FILES: ${{ steps.bot.outputs.AFFECTED_FILES }}
+          FORCE_RENDER: ${{ contains(join(github.event.issue.labels.*.name, ','), 'rerender-previews') }}
         run: |
           CHANGED=$(git diff --name-only HEAD^ HEAD -- public/resources/templates)
           : > "$RUNNER_TEMP/render-list.txt"
@@ -56,7 +60,7 @@ jobs:
             param="public/resources/templates/$file"
             company="${file%%/*}"
             line="$(basename "$file" .json)"
-            if grep -qx "$param" <<< "$CHANGED" || ! compgen -G "public/resources/previews/$company/$line-*.png" > /dev/null; then
+            if [ "$FORCE_RENDER" = "true" ] || grep -qx "$param" <<< "$CHANGED" || ! compgen -G "public/resources/previews/$company/$line-*.png" > /dev/null; then
               echo "$param" >> "$RUNNER_TEMP/render-list.txt"
             fi
           done
@@ -110,7 +114,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Previews unchanged"
           else
-            git commit -m "#${{ github.event.issue.number }} Add template preview images"
+            git commit -m "[preview] #${{ github.event.issue.number }} Add template preview images"
             git push origin bot-${{ github.event.issue.number }}
           fi
           echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT

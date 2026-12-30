@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       filter:
-        description: 'Only render templates whose path contains this text (empty = all)'
+        description: 'Only render templates whose path contains any of these comma-separated texts (empty = all, e.g. gzmtr/gz1,shmetro/sh1)'
         type: string
         default: ''
       shard_size:
@@ -60,9 +60,9 @@ jobs:
               for p in pathlib.Path('public/resources/templates').glob('*/*.json')
               if p.name != '00config.json'
           )
-          filter_text = os.environ.get('FILTER', '')
-          if filter_text:
-              templates = [t for t in templates if filter_text in t]
+          filters = [f.strip() for f in os.environ.get('FILTER', '').split(',') if f.strip()]
+          if filters:
+              templates = [t for t in templates if any(f in t for f in filters)]
           shard_size = max(1, int(float(os.environ.get('SHARD_SIZE') or 30)))
           shards = [
               {'index': i, 'templates': templates[start:start + shard_size]}
@@ -279,7 +279,7 @@ jobs:
           if git diff --cached --quiet; then
             echo 'Previews unchanged, nothing to commit'
           else
-            git commit -m '#2783 Add preview images for all existing templates'
+            git commit -m '[preview] #2783 Add preview images for all existing templates'
           fi
           git fetch origin "$BRANCH" 2>/dev/null || true
           git push --force-with-lease origin "$BRANCH"
@@ -300,7 +300,7 @@ jobs:
             gh pr create \
               --head "$BRANCH" \
               --base main \
-              --title '#2783 Add preview images for all existing templates' \
+              --title '[preview] #2783 Add preview images for all existing templates' \
               --body-file "$RUNNER_TEMP/pr-body.md"
           fi
           gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url' > "$RUNNER_TEMP/pr-url.txt"
