@@ -6,10 +6,17 @@ name: Render all template previews
 # style/font change can regenerate all previews the same way.
 #
 # Templates are sharded across matrix jobs (rendering drives PRD RMG with
-# Playwright, ~509 templates), each shard uploads its previews as an
+# Playwright, ~512 templates), each shard uploads its previews as an
 # artifact, and a final job assembles them into a single PR. A template
 # that fails to render is listed in the PR body and on #2783 instead of
 # failing the whole run.
+#
+# Completed lines are skipped: a template that already has previews on
+# main, or on the #2783-all-template-previews PR branch from a previous
+# partial run, is not rendered again. Re-dispatching after a failure
+# therefore only retries the missing/failed lines, whether or not the
+# partial PR was merged in between. Set force_rerender to regenerate
+# everything anyway, e.g. after a future font/style change.
 
 on:
   workflow_dispatch:
@@ -26,6 +33,10 @@ on:
         description: 'Assemble results into a PR (disable for a test run)'
         type: boolean
         default: true
+      force_rerender:
+        description: 'Re-render even templates that already have previews (default: skip completed lines)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -42,8 +53,11 @@ jobs:
     outputs:
       matrix: ${{ steps.shards.outputs.matrix }}
       total: ${{ steps.shards.outputs.total }}
+      skipped: ${{ steps.shards.outputs.skipped }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: '0'
 
       - name: Enumerate templates and shard them
         id: shards
@@ -51,9 +65,15 @@ jobs:
         env:
           FILTER: ${{ inputs.filter }}
           SHARD_SIZE: ${{ inputs.shard_size }}
+          FORCE_RERENDER: ${{ inputs.force_rerender }}
         run: |
+          # Completed lines may live on main (merged) or only on the
+          # previews PR branch (partial run not merged yet). Fetch the
+          # branch so prepare can skip both, and assemble can carry its
+          # previews forward.
+          git fetch origin '#2783-all-template-previews' 2>/dev/null || true
           python3 - <<'PY'
-          import json, os, pathlib
+          import json, os, pathlib, subprocess
 
           templates = sorted(
               str(p)
@@ -63,6 +83,34 @@ jobs:
           filters = [f.strip() for f in os.environ.get('FILTER', '').split(',') if f.strip()]
           if filters:
               templates = [t for t in templates if any(f in t for f in filters)]
+
+          # A template is completed when any preview PNG for its
+          # company/line exists on main or on the previews PR branch.
+          preview_files = [
+              str(p) for p in pathlib.Path('public/resources/previews').rglob('*.png')
+          ]
+          branch_files = subprocess.run(
+              ['git', 'ls-tree', '-r', '--name-only', 'FETCH_HEAD', 'public/resources/previews'],
+              capture_output=True, text=True,
+          )
+          if branch_files.returncode == 0:
+              preview_files += branch_files.stdout.splitlines()
+          def is_completed(template):
+              path = pathlib.PurePath(template)
+              company, line = path.parts[-2], path.stem
+              return any(
+                  pathlib.PurePath(p).parts[-2] == company
+                  and pathlib.PurePath(p).name.startswith(f'{line}-')
+                  for p in preview_files
+              )
+
+          skipped = []
+          if os.environ.get('FORCE_RERENDER') != 'true':
+              skipped = [t for t in templates if is_completed(t)]
+              templates = [t for t in templates if t not in skipped]
+          print(f"Skipping {len(skipped)} completed template(s):")
+          for template in skipped:
+              print(f"  {template}")
           shard_size = max(1, int(float(os.environ.get('SHARD_SIZE') or 30)))
           shards = [
               {'index': i, 'templates': templates[start:start + shard_size]}
@@ -74,7 +122,8 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write(f"matrix={json.dumps({'include': shards})}\n")
               out.write(f"total={len(templates)}\n")
-          print(f"{len(templates)} template(s) in {len(shards)} shard(s) of up to {shard_size}")
+              out.write(f"skipped={len(skipped)}\n")
+          print(f"{len(templates)} template(s) in {len(shards)} shard(s) of up to {shard_size}, {len(skipped)} skipped as completed")
           PY
 
       - name: Upload template list
@@ -189,8 +238,17 @@ jobs:
         env:
           CREATE_PR: ${{ inputs.create_pr }}
           FILTER: ${{ inputs.filter }}
+          SKIPPED: ${{ needs.prepare.outputs.skipped }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          # Carry previews from a previous partial run's PR branch forward,
+          # so re-dispatching only adds the newly rendered lines instead of
+          # dropping completed ones that are not merged yet. Main's previews
+          # are already in the checkout; branch previews union over them.
+          if git fetch origin '#2783-all-template-previews' 2>/dev/null; then
+            git checkout FETCH_HEAD -- public/resources/previews 2>/dev/null || true
+            git reset -q
+          fi
           python3 - <<'PY'
           import json, os, pathlib, re, shutil
 
@@ -243,6 +301,7 @@ jobs:
               '',
               f"- Templates in scope: {len(templates)}"
               + (f" (filter: `{os.environ['FILTER']}`)" if os.environ.get('FILTER') else ''),
+              f"- Skipped as already completed: {os.environ.get('SKIPPED', '0')} template(s)",
               f"- Rendered: {len(rendered)} template(s), {copied} preview PNG(s)",
               f"- Failed: {len(failures)} template(s)",
               f"- Missing (shard did not report): {len(missing)} template(s)",
