@@ -25,7 +25,7 @@ describe('OptionalLanguageEntries', () => {
             />
         );
 
-        const language1 = screen.getAllByRole('textbox', { name: 'Translation language' })[0];
+        const language1 = screen.getAllByRole('combobox', { name: 'Translation language' })[0];
         expect(language1).toHaveValue('Korean');
         await user.click(language1);
         const listbox = screen
@@ -40,8 +40,8 @@ describe('OptionalLanguageEntries', () => {
         render(<OptionalLanguageEntries optionalName={[]} {...mockCallbacks} />);
 
         await user.click(screen.getByRole('button', { name: 'Add a name in another language' }));
-        expect(mockCallbacks.onChange).toBeCalledTimes(1);
-        expect(mockCallbacks.onChange).toBeCalledWith([['ko', '']]);
+        expect(mockCallbacks.onChange).toHaveBeenCalledTimes(1);
+        expect(mockCallbacks.onChange).toHaveBeenCalledWith([['ko', '']]);
     });
 
     it('Can add first available language to optional name', async () => {
@@ -56,8 +56,8 @@ describe('OptionalLanguageEntries', () => {
         );
 
         await user.click(screen.getByRole('button', { name: 'Add a name in another language' }));
-        expect(mockCallbacks.onChange).toBeCalledTimes(1);
-        expect(mockCallbacks.onChange).toBeCalledWith([
+        expect(mockCallbacks.onChange).toHaveBeenCalledTimes(1);
+        expect(mockCallbacks.onChange).toHaveBeenCalledWith([
             ['ko', ''],
             ['ar', ''],
             ['az', ''],
@@ -75,10 +75,10 @@ describe('OptionalLanguageEntries', () => {
             />
         );
 
-        await user.click(screen.getAllByRole('textbox', { name: 'Translation language' })[0]);
+        await user.click(screen.getAllByRole('combobox', { name: 'Translation language' })[0]);
         await user.click(screen.getAllByText('French')[0]);
-        expect(mockCallbacks.onChange).toBeCalledTimes(1);
-        expect(mockCallbacks.onChange).toBeCalledWith([
+        expect(mockCallbacks.onChange).toHaveBeenCalledTimes(1);
+        expect(mockCallbacks.onChange).toHaveBeenCalledWith([
             ['fr', 'aaa'],
             ['ja', 'bbb'],
         ]);
