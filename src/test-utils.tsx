@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { MantineProvider } from '@mantine/core';
 import type { Store } from '@reduxjs/toolkit';
 import { type RenderOptions, render, renderHook } from '@testing-library/react';
