@@ -1,3 +1,4 @@
+import lastUpdatedIndexJson from '../../generated/last-updated-index.json';
 import previewIndexJson from '../../generated/preview-index.json';
 
 export type PreviewIndex = Record<string, Record<string, string[]>>;
@@ -23,4 +24,20 @@ export function getPreviewCanvases(company: string, filename: string, index: Pre
 
 export function getPreviewUrl(company: string, filename: string, canvas: string): string {
     return `/rmg-templates/resources/previews/${company}/${filename}-${canvas}.png`;
+}
+
+export type LastUpdatedIndex = Record<string, Record<string, string>>;
+
+export const lastUpdatedIndex = lastUpdatedIndexJson as LastUpdatedIndex;
+
+/**
+ * ISO date of the most recent commit touching the template, generated from
+ * git history at build time. Undefined when unknown.
+ */
+export function getLastUpdated(
+    company: string,
+    filename: string,
+    index: LastUpdatedIndex = lastUpdatedIndex
+): string | undefined {
+    return index[company]?.[filename];
 }

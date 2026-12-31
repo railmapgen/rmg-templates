@@ -11,6 +11,7 @@
 // Canvas order is display priority: rail-map first (the card image), then
 // running-in (fallback for styles without a rail map, e.g. shsubrwy),
 // destination, indoor, platform-number, then any unknown canvas by name.
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,6 +70,42 @@ export function buildPreviewIndex(previewsRoot) {
     return index;
 }
 
+// Last-updated date per template, derived from git history: the committer
+// date of the most recent commit touching each template JSON. There is no
+// date in the template metadata itself. Shape:
+// { [company]: { [filename]: '2026-12-31T14:45:15+08:00' } }
+// Returns {} when git history is unavailable (e.g. no checkout), in which
+// case the app simply omits the date. Release builds check out with
+// fetch-depth: 0, so production always has the full history.
+export function buildLastUpdatedIndex(root) {
+    let log;
+    try {
+        log = execFileSync('git', ['log', '--format=%cI', '--name-only', '--', 'public/resources/templates'], {
+            cwd: root,
+            encoding: 'utf8',
+            maxBuffer: 64 * 1024 * 1024,
+        });
+    } catch {
+        return {};
+    }
+    const index = {};
+    let date;
+    for (const line of log.split('\n')) {
+        if (/^\d{4}-\d{2}-\d{2}T/.test(line)) {
+            date = line.trim();
+            continue;
+        }
+        const match = line.match(/^public\/resources\/templates\/([^/]+)\/(.+)\.json$/);
+        if (!match || !date) continue;
+        const [, company, filename] = match;
+        if (filename === '00config') continue;
+        // git log is newest first, so the first sighting is the latest change.
+        index[company] ??= {};
+        index[company][filename] ??= date;
+    }
+    return index;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
     const index = buildPreviewIndex(path.join(root, 'public/resources/previews'));
@@ -77,4 +114,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeFileSync(path.join(outDir, 'preview-index.json'), JSON.stringify(index, null, 4) + '\n');
     const templates = Object.values(index).reduce((sum, byTemplate) => sum + Object.keys(byTemplate).length, 0);
     console.log(`preview-index: ${templates} template(s) across ${Object.keys(index).length} company(ies)`);
+    const lastUpdated = buildLastUpdatedIndex(root);
+    writeFileSync(path.join(outDir, 'last-updated-index.json'), JSON.stringify(lastUpdated, null, 4) + '\n');
+    const dated = Object.values(lastUpdated).reduce((sum, byTemplate) => sum + Object.keys(byTemplate).length, 0);
+    console.log(`last-updated-index: ${dated} template(s)`);
 }

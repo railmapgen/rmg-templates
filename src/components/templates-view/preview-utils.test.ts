@@ -1,4 +1,4 @@
-import { getPreviewCanvases, getPreviewUrl, type PreviewIndex } from './preview-utils';
+import { getLastUpdated, getPreviewCanvases, getPreviewUrl, type PreviewIndex } from './preview-utils';
 
 const index: PreviewIndex = {
     gzmtr: { gz1: ['rail-map', 'running-in'] },
@@ -23,5 +23,17 @@ describe('preview-utils', () => {
         expect(getPreviewUrl('gzmtr', 'gz1', 'rail-map')).toBe(
             '/rmg-templates/resources/previews/gzmtr/gz1-rail-map.png'
         );
+    });
+});
+
+describe('getLastUpdated', () => {
+    it('returns the generated date for a template', () => {
+        expect(getLastUpdated('gzmtr', 'gz1', { gzmtr: { gz1: '2026-12-29T17:57:59+08:00' } })).toBe(
+            '2026-12-29T17:57:59+08:00'
+        );
+    });
+
+    it('returns undefined when unknown', () => {
+        expect(getLastUpdated('gzmtr', 'gz99', {})).toBeUndefined();
     });
 });

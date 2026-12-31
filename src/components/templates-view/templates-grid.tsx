@@ -115,6 +115,7 @@ export default function TemplatesGrid(props: TemplatesGridProps) {
                     filename={previewTemplate.filename}
                     title={translateName(previewTemplate.name)}
                     canvases={previewCanvases}
+                    authors={previewTemplate.authors}
                     opened={previewCanvases.length > 0}
                     onClose={() => setPreviewTemplate(undefined)}
                 />
