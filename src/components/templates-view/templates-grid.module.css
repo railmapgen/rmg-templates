@@ -38,10 +38,10 @@
     background: var(--mantine-color-gray-0);
     border-bottom: 1px solid var(--mantine-color-default-border);
     overflow: hidden;
-}
 
-:global([data-mantine-color-scheme='dark']) .previewSection {
-    background: var(--mantine-color-dark-6);
+    @mixin dark {
+        background: var(--mantine-color-dark-6);
+    }
 }
 
 .previewImage {
