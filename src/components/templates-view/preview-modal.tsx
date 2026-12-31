@@ -91,9 +91,9 @@ export default function PreviewModal(props: PreviewModalProps) {
                     <Group justify="space-between" mt="sm" align="flex-start">
                         <Group gap="xs">
                             <Text size="sm" c="dimmed">
-                                {t('Authors')}
+                                {t('Authors')}:
                             </Text>
-                            {authors.map(author => (
+                            {authors.map((author, i) => (
                                 <Anchor
                                     key={author}
                                     href={`https://github.com/railmapgen/rmg-templates/issues?q=is:issue+author:${author}`}
@@ -110,6 +110,7 @@ export default function PreviewModal(props: PreviewModalProps) {
                                             color="initials"
                                         />
                                         {author}
+                                        {i < authors.length - 1 && ','}
                                     </Group>
                                 </Anchor>
                             ))}
