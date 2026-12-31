@@ -1,10 +1,18 @@
 .grid {
     flex: 1;
     padding: var(--mantine-spacing-sm);
+    /* Browsing view has no footer, so the scroll area itself pads for the
+       home indicator (RMG side-panel pattern). In the selector view the
+       RMPageFooter already pads the inset, hence .gridWithFooter below. */
+    padding-bottom: calc(env(safe-area-inset-bottom) + var(--mantine-spacing-sm));
     gap: var(--mantine-spacing-xs);
     height: fit-content;
     max-height: 100%;
     overflow-y: auto;
+}
+
+.gridWithFooter {
+    padding-bottom: var(--mantine-spacing-sm);
 }
 
 .card {

@@ -35,7 +35,10 @@ export default function TemplatesGrid(props: TemplatesGridProps) {
                 visible={!templates.length}
                 loaderProps={{ children: t('No templates available in selected company.') }}
             />
-            <SimpleGrid cols={{ base: 1, xs: 2, sm: 3, md: 4, lg: 5, xl: 6 }} classNames={{ root: classes.grid }}>
+            <SimpleGrid
+                cols={{ base: 1, xs: 2, sm: 3, md: 4, lg: 5, xl: 6 }}
+                classNames={{ root: clsx(classes.grid, onTemplateSelect && classes.gridWithFooter) }}
+            >
                 {templates.map(template => {
                     const { filename, name, authors } = template;
                     const canvases = getPreviewCanvases(selectedCompany, filename);
