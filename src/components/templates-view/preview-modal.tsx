@@ -94,25 +94,30 @@ export default function PreviewModal(props: PreviewModalProps) {
                                 {t('Authors')}:
                             </Text>
                             {authors.map((author, i) => (
-                                <Anchor
-                                    key={author}
-                                    href={`https://github.com/railmapgen/rmg-templates/issues?q=is:issue+author:${author}`}
-                                    target="_blank"
-                                    title={`${t('View all templates authored by')} ${author}`}
-                                    size="sm"
-                                >
-                                    <Group gap={4} wrap="nowrap">
-                                        <Avatar
-                                            src={`https://github.com/${author}.png`}
-                                            alt={author}
-                                            name={author}
-                                            size="sm"
-                                            color="initials"
-                                        />
-                                        {author}
-                                        {i < authors.length - 1 && ','}
-                                    </Group>
-                                </Anchor>
+                                <Group key={author} gap={0} wrap="nowrap">
+                                    <Anchor
+                                        href={`https://github.com/railmapgen/rmg-templates/issues?q=is:issue+author:${author}`}
+                                        target="_blank"
+                                        title={`${t('View all templates authored by')} ${author}`}
+                                        size="sm"
+                                    >
+                                        <Group gap={4} wrap="nowrap">
+                                            <Avatar
+                                                src={`https://github.com/${author}.png`}
+                                                alt={author}
+                                                name={author}
+                                                size="sm"
+                                                color="initials"
+                                            />
+                                            {author}
+                                        </Group>
+                                    </Anchor>
+                                    {i < authors.length - 1 && (
+                                        <Text size="sm" c="dimmed">
+                                            ,
+                                        </Text>
+                                    )}
+                                </Group>
                             ))}
                         </Group>
                         {lastUpdated && (
