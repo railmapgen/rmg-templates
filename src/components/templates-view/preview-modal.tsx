@@ -1,8 +1,18 @@
-import { ActionIcon, Box, Group, Image, Loader, Modal, Text } from '@mantine/core';
+import { ActionIcon, Avatar, AvatarGroup, Box, Group, Image, Loader, Modal, Text } from '@mantine/core';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { format } from 'date-fns';
+import { enGB } from 'date-fns/locale/en-GB';
+import { es } from 'date-fns/locale/es';
+import { fr } from 'date-fns/locale/fr';
+import { ja } from 'date-fns/locale/ja';
+import { ko } from 'date-fns/locale/ko';
+import { ru } from 'date-fns/locale/ru';
+import { zhCN } from 'date-fns/locale/zh-CN';
+import { zhHK } from 'date-fns/locale/zh-HK';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdChevronLeft, MdChevronRight } from 'react-icons/md';
-import { CANVAS_LABELS, getPreviewUrl } from './preview-utils';
+import { CANVAS_LABELS, getLastUpdated, getPreviewUrl } from './preview-utils';
 import classes from './templates-grid.module.css';
 
 interface PreviewModalProps {
@@ -10,12 +20,13 @@ interface PreviewModalProps {
     filename: string;
     title: string;
     canvases: string[];
+    authors: string[];
     opened: boolean;
     onClose: () => void;
 }
 
 export default function PreviewModal(props: PreviewModalProps) {
-    const { company, filename, title, canvases, opened, onClose } = props;
+    const { company, filename, title, canvases, authors, opened, onClose } = props;
     const { t } = useTranslation();
     const [index, setIndex] = useState(0);
     const [loadedSrc, setLoadedSrc] = useState<string>();
@@ -37,6 +48,8 @@ export default function PreviewModal(props: PreviewModalProps) {
     // Until the current canvas has loaded, show a loader instead of the
     // previous canvas image under the new label.
     const isLoading = src !== loadedSrc;
+    const lastUpdated = getLastUpdated(company, filename);
+    const locale = { 'zh-Hans': zhCN, 'zh-Hant': zhHK, ja, ko, fr, es, ru }[rmgRuntime.getLanguage()] ?? enGB;
 
     return (
         <Modal opened={opened} onClose={onClose} title={title} size="xl" centered>
@@ -74,6 +87,32 @@ export default function PreviewModal(props: PreviewModalProps) {
                         >
                             <MdChevronRight />
                         </ActionIcon>
+                    </Group>
+                    <Group justify="space-between" mt="sm" align="flex-start">
+                        <Group gap="xs">
+                            <Text size="sm" c="dimmed">
+                                {t('Authors')}
+                            </Text>
+                            <AvatarGroup>
+                                {authors.map(author => (
+                                    <Avatar
+                                        key={author}
+                                        src={`https://github.com/${author}.png`}
+                                        alt={author}
+                                        name={author}
+                                        title={author}
+                                        size="sm"
+                                        color="initials"
+                                    />
+                                ))}
+                            </AvatarGroup>
+                            <Text size="sm">{authors.join(', ')}</Text>
+                        </Group>
+                        {lastUpdated && (
+                            <Text size="sm" c="dimmed">
+                                {t('Last updated')}: {format(new Date(lastUpdated), 'PP', { locale })}
+                            </Text>
+                        )}
                     </Group>
                 </>
             )}
