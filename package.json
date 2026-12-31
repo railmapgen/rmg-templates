@@ -50,7 +50,10 @@
         "issuebot": "node --experimental-transform-types ./tooling/issuebot.mts",
         "patch": "node --experimental-transform-types ./tooling/patch-authors.mts",
         "preview": "vite preview",
-        "render": "node ./tooling/render-templates.mjs"
+        "render": "node ./tooling/render-templates.mjs",
+        "predev": "node ./tooling/generate-preview-index.mjs",
+        "prebuild": "node ./tooling/generate-preview-index.mjs",
+        "pretest": "node ./tooling/generate-preview-index.mjs"
     },
     "version": "2.1.35"
 }

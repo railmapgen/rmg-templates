@@ -21,3 +21,33 @@
     color: var(--mantine-color-dimmed);
     font-weight: 500;
 }
+.previewSection {
+    position: relative;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--mantine-color-gray-0);
+    border-bottom: 1px solid var(--mantine-color-default-border);
+    overflow: hidden;
+}
+
+:global([data-mantine-color-scheme='dark']) .previewSection {
+    background: var(--mantine-color-dark-6);
+}
+
+.previewImage {
+    max-height: 96px;
+    width: 100%;
+}
+
+.previewExpand {
+    position: absolute;
+    top: var(--mantine-spacing-xs);
+    right: var(--mantine-spacing-xs);
+}
+
+.modalImage {
+    max-height: 70vh;
+    width: 100%;
+}
