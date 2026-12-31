@@ -9,8 +9,8 @@ export default function useCompanyOptions(): ComboboxData {
 
     const { coreCompanyConfig, otherCompanyConfig } = useRootSelector(state => state.app);
 
-    // Basic is a dummy company holding dev-use templates, not a core
-    // company: it ranks first, outside the core group.
+    // Basic is a dummy company holding dev-use templates, not a legitimate
+    // or core company: it ranks last, outside the core group.
     const basicOptions = coreCompanyConfig
         .filter(company => company.id === 'basic')
         .map(company => ({ value: company.id, label: translateName(company.name) }));
@@ -23,7 +23,6 @@ export default function useCompanyOptions(): ComboboxData {
 
     return [
         { value: '', label: t('Please select...'), disabled: true },
-        ...basicOptions,
         {
             group: t('Core companies'),
             items: coreOptions,
@@ -32,5 +31,6 @@ export default function useCompanyOptions(): ComboboxData {
             group: t('Other companies'),
             items: otherOptions,
         },
+        ...basicOptions,
     ];
 }
