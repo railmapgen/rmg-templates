@@ -1,4 +1,4 @@
-import { ActionIcon, Avatar, AvatarGroup, Box, Group, Image, Loader, Modal, Text } from '@mantine/core';
+import { ActionIcon, Anchor, Avatar, Box, Group, Image, Loader, Modal, Text } from '@mantine/core';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { format } from 'date-fns';
 import { enGB } from 'date-fns/locale/en-GB';
@@ -93,20 +93,26 @@ export default function PreviewModal(props: PreviewModalProps) {
                             <Text size="sm" c="dimmed">
                                 {t('Authors')}
                             </Text>
-                            <AvatarGroup>
-                                {authors.map(author => (
-                                    <Avatar
-                                        key={author}
-                                        src={`https://github.com/${author}.png`}
-                                        alt={author}
-                                        name={author}
-                                        title={author}
-                                        size="sm"
-                                        color="initials"
-                                    />
-                                ))}
-                            </AvatarGroup>
-                            <Text size="sm">{authors.join(', ')}</Text>
+                            {authors.map(author => (
+                                <Anchor
+                                    key={author}
+                                    href={`https://github.com/railmapgen/rmg-templates/issues?q=is:issue+author:${author}`}
+                                    target="_blank"
+                                    title={`${t('View all templates authored by')} ${author}`}
+                                    size="sm"
+                                >
+                                    <Group gap={4} wrap="nowrap">
+                                        <Avatar
+                                            src={`https://github.com/${author}.png`}
+                                            alt={author}
+                                            name={author}
+                                            size="sm"
+                                            color="initials"
+                                        />
+                                        {author}
+                                    </Group>
+                                </Anchor>
+                            ))}
                         </Group>
                         {lastUpdated && (
                             <Text size="sm" c="dimmed">
