@@ -1,0 +1,1 @@
+import{D as e}from"./index-Cyuq_Llo.js";import{n,t}from"./templates-grid-C2U8E-Y0.js";import{g as r}from"./react-B_gPHypG.js";var i=r();function a(){return i.jsxs(e,{children:[i.jsx(n,{}),i.jsx(t,{})]})}export{a as default};
